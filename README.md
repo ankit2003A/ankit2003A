@@ -103,30 +103,6 @@ Building impactful AI solutions 🚀
 
 ---
 
-# 🚀 Featured Projects
-
-<div align="center">
-
-<a href="https://github.com/ankit2003A/SUMMABROWSE">
-<img src="https://github-readme-stats.vercel.app/api/pin/?username=ankit2003A&repo=SUMMABROWSE&theme=tokyonight&hide_border=true"/>
-</a>
-
-<a href="https://github.com/ankit2003A">
-<img src="https://github-readme-stats.vercel.app/api/pin/?username=ankit2003A&repo=MRI-Brain-Tumor-Classification&theme=tokyonight&hide_border=true"/>
-</a>
-
-<a href="https://github.com/ankit2003A">
-<img src="https://github-readme-stats.vercel.app/api/pin/?username=ankit2003A&repo=HR-Analytics-Dashboard&theme=tokyonight&hide_border=true"/>
-</a>
-
-<a href="https://github.com/ankit2003A">
-<img src="https://github-readme-stats.vercel.app/api/pin/?username=ankit2003A&repo=AI-Chatbot&theme=tokyonight&hide_border=true"/>
-</a>
-
-</div>
-
----
-
 # 📊 GitHub Stats
 
 <div align="center">
@@ -189,26 +165,6 @@ Other          1 hr 20 mins  ▓░░░░░░░░░░░░░░░░
 
 ---
 
-# 🎧 Currently Vibing To
-
-<div align="center">
-
-[![Spotify](https://spotify-github-profile.vercel.app/api/view?uid=31xxxxxxxxxxxxxxxx&cover_image=true&theme=novatorem&show_offline=false&background_color=121212&interchange=true)](https://spotify-github-profile.vercel.app/api/view?uid=31xxxxxxxxxxxxxxxx)
-
-</div>
-
----
-
-# 🏅 Achievements
-
-<div align="center">
-
-[![@ankit's Holopin board](https://holopin.io/api/user/board?user=YOUR_HOLOPIN_ID)](https://holopin.io/@YOUR_HOLOPIN_ID)
-
-</div>
-
----
-
 # ✍️ Dev Quote
 
 <div align="center">
@@ -217,15 +173,6 @@ Other          1 hr 20 mins  ▓░░░░░░░░░░░░░░░░
 
 </div>
 
----
-
-# 🔝 Top Contributed Repo
-
-<div align="center">
-
-<img src="https://github-contributor-stats.vercel.app/api?username=ankit2003A&limit=5&theme=tokyonight&combine_all_yearly_contributions=true"/>
-
-</div>
 
 ---
 
