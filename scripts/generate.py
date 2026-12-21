@@ -10,6 +10,7 @@ stats       – real public GitHub activity from the GraphQL API (refreshed dail
 
 Standard library only. Run with --sample to preview without a token.
 """
+import base64
 import json
 import os
 import sys
@@ -44,10 +45,10 @@ PROJECTS = [
      ["One interface to schedule and manage meetings across Zoom,", "Google Meet and Microsoft Teams, with a Node.js/Express",
       "backend and Firebase."],
      ["TypeScript", "Node.js", "Express", "Firebase"], "agenda-hub.vercel.app"),
-    ("omni", "OmniCompare", "AI comparison tool",
-     ["Compares products and options side by side using LLMs,", "turning scattered information into a structured,",
-      "readable comparison."],
-     ["Python", "LLM APIs", "Vercel"], "omni-compare.vercel.app"),
+    ("omni", "OmniCompare", "Price comparison engine",
+     ["Finds the same product across India's biggest online stores", "and compares live prices and delivery, so you can see the",
+      "cheapest and fastest option in one search."],
+     ["Python", "Vercel"], "omni-compare.vercel.app"),
 ]
 
 SKILLS = [
@@ -127,7 +128,7 @@ def topbar(w):
 
 def grad(t):
     return (f'<linearGradient id="grad" x1="0" x2="1"><stop offset="0" stop-color="{t["accent"]}"/>'
-            f'<stop offset="1" stop-color="{t["accent2"]}"/></linearGradient>')
+            f'<stop offset="1" stop-color="{t["accent2"]}"/>{shimmer()}</linearGradient>')
 
 
 def text(x, y, s, t, size=14, weight=400, color=None, anchor="start"):
@@ -150,6 +151,26 @@ def chips(x, y, items, t, max_x, size=12, gap=8, h=24):
     return "".join(out), cy + h
 
 
+def fade(inner, begin, dur=0.6, dy=8):
+    """Fade-and-rise entrance; ends fully visible."""
+    return (f'<g opacity="0" transform="translate(0 {dy})">'
+            f'<animate attributeName="opacity" from="0" to="1" begin="{begin:.2f}s" dur="{dur}s" fill="freeze"/>'
+            f'<animateTransform attributeName="transform" type="translate" from="0 {dy}" to="0 0" '
+            f'begin="{begin:.2f}s" dur="{dur}s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1" '
+            f'keyTimes="0;1"/>{inner}</g>')
+
+
+def shimmer():
+    return ('<animate attributeName="x1" values="0;-1;0" dur="10s" repeatCount="indefinite"/>'
+            '<animate attributeName="x2" values="1;2;1" dur="10s" repeatCount="indefinite"/>')
+
+
+def shot(key):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots", f"{key}.jpg")
+    with open(path, "rb") as f:
+        return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
+
+
 def write(name, content):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
@@ -163,18 +184,18 @@ def banner(t):
     dots = "".join(f'<circle cx="{x}" cy="{y}" r="1.2" fill="{t["line"]}"/>'
                    for x in range(640, 980, 18) for y in range(24, 230, 18))
     b.append(f'<g opacity=".7">{dots}</g>')
-    b += [text(48, 96, "Ankit Verma", t, 46, 700),
-          text(50, 132, "AI Application Developer", t, 21, 500, t["accent"]),
-          text(50, 162, "Generative AI  ·  Python Backend  ·  FastAPI", t, 16, 400),
-          text(50, 200, "Gurugram, India  ·  Remote / open to relocate", t, 14, 400, t["muted"])]
+    b += [fade(text(48, 96, "Ankit Verma", t, 46, 700), 0.1),
+          fade(text(50, 132, "AI Application Developer", t, 21, 500, t["accent"]), 0.3),
+          fade(text(50, 162, "Generative AI  ·  Python Backend  ·  FastAPI", t, 16, 400), 0.45),
+          fade(text(50, 200, "Gurugram, India  ·  Remote / open to relocate", t, 14, 400, t["muted"]), 0.6)]
     facts = [("1.5+ yrs", "industry &amp; freelance experience"), ("30+", "banking APIs integrated"),
              ("2025", "B.Tech CSE (AI &amp; ML), GLA University")]
     y = 72
-    for big, small in facts:
-        b.append(f'<rect x="640" y="{y-34}" width="330" height="52" rx="10" fill="{t["panel"]}" '
-                 f'stroke="{t["line"]}"/>')
-        b.append(text(660, y - 2, big, t, 20, 700, t["accent"]))
-        b.append(text(660 + len(big) * 12 + 12, y - 3, small, t, 13, 400, t["muted"]))
+    for i, (big, small) in enumerate(facts):
+        g = (f'<rect x="640" y="{y-34}" width="330" height="52" rx="10" fill="{t["panel"]}" '
+             f'stroke="{t["line"]}"/>' + text(660, y - 2, big, t, 20, 700, t["accent"]) +
+             text(660 + len(big) * 12 + 12, y - 3, small, t, 13, 400, t["muted"]))
+        b.append(fade(g, 0.5 + i * 0.18))
         y += 62
     return svg(W, H, "".join(b), grad(t))
 
@@ -189,43 +210,56 @@ def experience(t):
     y = 78
     for i, (period, role, org, desc) in enumerate(EXPERIENCE):
         col = t["accent"] if i == 0 else t["muted"]
-        b.append(text(30, y + 4, period, t, 13, 500, t["muted"]))
-        b.append(f'<circle cx="{x_line}" cy="{y}" r="7" fill="{t["bg"]}" stroke="{col}" stroke-width="2.5"/>')
         if i == 0:
-            b.append(f'<circle cx="{x_line}" cy="{y}" r="3" fill="{t["accent"]}"/>')
-        b.append(text(236, y + 5, escape(role), t, 16, 600))
-        b.append(text(236, y + 27, escape(org), t, 13, 400, t["accent"]))
-        b.append(text(236, y + 48, escape(desc), t, 13, 400, t["muted"]))
+            b.append(f'<circle cx="{x_line}" cy="{y}" r="7" fill="none" stroke="{t["accent"]}" stroke-width="2">'
+                     f'<animate attributeName="r" values="7;15" dur="2s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="opacity" values=".7;0" dur="2s" repeatCount="indefinite"/></circle>')
+        g = (text(30, y + 4, period, t, 13, 500, t["muted"]) +
+             f'<circle cx="{x_line}" cy="{y}" r="7" fill="{t["bg"]}" stroke="{col}" stroke-width="2.5"/>' +
+             (f'<circle cx="{x_line}" cy="{y}" r="3" fill="{t["accent"]}"/>' if i == 0 else "") +
+             text(236, y + 5, escape(role), t, 16, 600) +
+             text(236, y + 27, escape(org), t, 13, 400, t["accent"]) +
+             text(236, y + 48, escape(desc), t, 13, 400, t["muted"]))
+        b.append(fade(g, 0.15 + i * 0.25))
         y += row
     return svg(W, H, "".join(b))
 
 
 def project(p, t):
     key, name, kind, lines, stack, url = p
-    W, H = 490, 236
-    initials = {"ask": "A&amp;A", "summa": "SB", "agenda": "AH", "omni": "OC"}[key]
-    b = [card(W, H, t), topbar(W),
-         f'<rect x="22" y="26" width="44" height="44" rx="10" fill="url(#grad)"/>',
-         text(44, 53, initials, t, 14, 700, "#ffffff", "middle"),
-         text(80, 45, name, t, 19, 700),
-         text(80, 66, kind, t, 12.5, 500, t["accent"])]
+    W, H = 490, 480
+    fx, fy, fw = 16, 16, W - 32
+    ih = round(fw * 493 / 880)
+    b = [card(W, H, t),
+         f'<clipPath id="win"><rect x="{fx}" y="{fy}" width="{fw}" height="{ih + 30}" rx="9"/></clipPath>',
+         f'<g clip-path="url(#win)">'
+         f'<rect x="{fx}" y="{fy}" width="{fw}" height="30" fill="{t["panel"]}"/>'
+         f'<image x="{fx}" y="{fy + 30}" width="{fw}" height="{ih}" href="{shot(key)}" '
+         f'preserveAspectRatio="xMidYMin slice"/></g>',
+         f'<rect x="{fx}" y="{fy}" width="{fw}" height="{ih + 30}" rx="9" fill="none" stroke="{t["line"]}"/>',
+         f'<circle cx="{fx+16}" cy="{fy+15}" r="4.5" fill="#ff5f57"/><circle cx="{fx+31}" cy="{fy+15}" r="4.5" '
+         f'fill="#febc2e"/><circle cx="{fx+46}" cy="{fy+15}" r="4.5" fill="#28c840"/>',
+         f'<rect x="{fx+70}" y="{fy+6}" width="{fw-140}" height="18" rx="9" fill="{t["bg"]}" stroke="{t["line"]}"/>',
+         f'<circle cx="{fx+84}" cy="{fy+15}" r="3.5" fill="#2da44e">'
+         f'<animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>',
+         text(fx + 94, fy + 19, url, t, 11, 400, t["muted"])]
+    ty = fy + ih + 30 + 34
+    body = [text(24, ty, name, t, 19, 700), text(24, ty + 22, kind, t, 13, 500, t["accent"])]
     for i, ln in enumerate(lines):
-        b.append(text(22, 102 + i * 20, escape(ln), t, 13, 400, t["muted"]))
-    b.append(f'<line x1="22" y1="172" x2="{W-22}" y2="172" stroke="{t["line"]}"/>')
-    chip_svg, _ = chips(22, 186, stack, t, W - 120, 11, 6, 22)
-    b.append(chip_svg)
-    b.append(text(W - 22, 202, "Live demo ↗", t, 12.5, 600, t["accent"], "end"))
-    return svg(W, H, "".join(b), grad(t))
+        body.append(text(24, ty + 50 + i * 20, escape(ln), t, 13.5, 400, t["muted"]))
+    chip_svg, _ = chips(24, ty + 108, stack, t, W - 24, 11.5, 6, 22)
+    body.append(chip_svg)
+    b.append(fade("".join(body), 0.2))
+    return svg(W, H, "".join(b))
 
 
 def skills(t):
     W = 1000
     body = [text(30, 36, "Technical skills", t, 16, 600)]
     y = 62
-    for label, items in SKILLS:
-        body.append(text(30, y + 18, escape(label), t, 13, 600, t["muted"]))
+    for i, (label, items) in enumerate(SKILLS):
         chip_svg, bottom = chips(190, y, items, t, W - 30, 12.5, 8, 26)
-        body.append(chip_svg)
+        body.append(fade(text(30, y + 18, escape(label), t, 13, 600, t["muted"]) + chip_svg, 0.1 + i * 0.15))
         y = bottom + 14
     H = y + 12
     return svg(W, H, card(W, H, t) + "".join(body))
@@ -241,14 +275,20 @@ def pipeline(t):
     for i, (name, sub) in enumerate(steps):
         x = 30 + i * (bw + gap)
         stroke = t["accent"] if i in (0, len(steps) - 1) else t["line"]
+        k = i / len(steps)
         b.append(f'<rect x="{x:.1f}" y="{y}" width="{bw}" height="{bh}" rx="8" fill="{t["panel"]}" '
-                 f'stroke="{stroke}"/>')
+                 f'stroke="{stroke}"/>'
+                 f'<rect x="{x:.1f}" y="{y}" width="{bw}" height="{bh}" rx="8" fill="none" '
+                 f'stroke="{t["accent"]}" stroke-width="2" opacity="0"><animate attributeName="opacity" '
+                 f'values="0;0;1;0;0" keyTimes="0;{k:.3f};{k+0.06:.3f};{k+0.16:.3f};1" dur="6s" '
+                 f'repeatCount="indefinite"/></rect>')
         b.append(text(f"{x+bw/2:.1f}", y + 27, name, t, 15, 600, anchor="middle"))
         b.append(text(f"{x+bw/2:.1f}", y + 47, sub, t, 12, 400, t["muted"], "middle"))
         if i < len(steps) - 1:
             ax, bx = x + bw + 6, x + bw + gap - 6
             b.append(f'<line x1="{ax:.1f}" y1="{y+bh/2}" x2="{bx-6:.1f}" y2="{y+bh/2}" stroke="{t["accent"]}" '
-                     f'stroke-width="1.5"/><path d="M{bx-7:.1f},{y+bh/2-4} L{bx:.1f},{y+bh/2} '
+                     f'stroke-width="1.5" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" from="16" '
+                     f'to="0" dur="1s" repeatCount="indefinite"/></line><path d="M{bx-7:.1f},{y+bh/2-4} L{bx:.1f},{y+bh/2} '
                      f'L{bx-7:.1f},{y+bh/2+4} Z" fill="{t["accent"]}"/>')
     b.append(text(30, 166, "143-page PDF indexed in about 6 seconds  ·  answers restricted to the source "
                   "document  ·  131 automated tests  ·  FastAPI, React, Docker", t, 13, 400, t["muted"]))
@@ -291,7 +331,9 @@ def stats(user, t):
     x = bx
     for name, c in segs:
         w = bw * c / total_l
-        b.append(f'<rect x="{x:.1f}" y="{by}" width="{w:.1f}" height="8" fill="{colors.get(name, t["line"])}"/>')
+        b.append(f'<rect x="{x:.1f}" y="{by}" width="0" height="8" fill="{colors.get(name, t["line"])}">'
+                 f'<animate attributeName="width" from="0" to="{w:.1f}" begin="{0.3 + (x-bx)/bw*0.9:.2f}s" '
+                 f'dur=".5s" fill="freeze"/></rect>')
         x += w
     b.append('</g>')
     for i, (name, c) in enumerate(segs):
@@ -306,11 +348,13 @@ def stats(user, t):
     hx = (W - (n * (cell + gap) - gap)) / 2
     hy = 136
     for wi, w in enumerate(weeks):
+        col = []
         for di, d in enumerate(w["contributionDays"]):
             c = d["contributionCount"]
             lvl = 0 if c == 0 else min(4, 1 + int(3 * c / peak))
-            b.append(f'<rect x="{hx + wi*(cell+gap):.1f}" y="{hy + di*(cell+gap):.1f}" width="{cell}" '
-                     f'height="{cell}" rx="3" fill="{t["heat"][lvl]}"/>')
+            col.append(f'<rect x="{hx + wi*(cell+gap):.1f}" y="{hy + di*(cell+gap):.1f}" width="{cell}" '
+                       f'height="{cell}" rx="3" fill="{t["heat"][lvl]}"/>')
+        b.append(fade("".join(col), 0.4 + wi * 0.025, 0.4, 0))
     ly = hy + 7 * (cell + gap) + 18
     b.append(text(f"{hx:.1f}", ly, "Contributions, last 12 months", t, 11.5, 400, t["muted"]))
     right = hx + n * (cell + gap) - gap
