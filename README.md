@@ -44,7 +44,7 @@ I build **Python/FastAPI backends and LLM applications**, including retrieval-au
 ### Play against my AI
 
 <!--TTT:START-->
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ttt/board-6-dark.svg"><img src="assets/ttt/board-6-light.svg" width="100%" alt="Tic-tac-toe against a minimax AI"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ttt/board-7-dark.svg"><img src="assets/ttt/board-7-light.svg" width="100%" alt="Tic-tac-toe against a minimax AI"></picture>
 
 <div align="center">
 
@@ -54,7 +54,7 @@ I build **Python/FastAPI backends and LLM applications**, including retrieval-au
 |:-:|:-:|:-:|
 | ❌ | ⭕ | [**3**](https://github.com/ankit2003A/ankit2003A/issues/new?title=ttt%3A%20move%203&body=Just%20press%20%2A%2ACreate%2A%2A.%20The%20AI%20replies%20and%20updates%20the%20board%20on%20the%20profile%20within%20about%20a%20minute.) |
 | [**4**](https://github.com/ankit2003A/ankit2003A/issues/new?title=ttt%3A%20move%204&body=Just%20press%20%2A%2ACreate%2A%2A.%20The%20AI%20replies%20and%20updates%20the%20board%20on%20the%20profile%20within%20about%20a%20minute.) | ⭕ | [**6**](https://github.com/ankit2003A/ankit2003A/issues/new?title=ttt%3A%20move%206&body=Just%20press%20%2A%2ACreate%2A%2A.%20The%20AI%20replies%20and%20updates%20the%20board%20on%20the%20profile%20within%20about%20a%20minute.) |
-| [**7**](https://github.com/ankit2003A/ankit2003A/issues/new?title=ttt%3A%20move%207&body=Just%20press%20%2A%2ACreate%2A%2A.%20The%20AI%20replies%20and%20updates%20the%20board%20on%20the%20profile%20within%20about%20a%20minute.) | [**8**](https://github.com/ankit2003A/ankit2003A/issues/new?title=ttt%3A%20move%208&body=Just%20press%20%2A%2ACreate%2A%2A.%20The%20AI%20replies%20and%20updates%20the%20board%20on%20the%20profile%20within%20about%20a%20minute.) | ❌ |
+| ⭕ | ❌ | ❌ |
 
 [🔄 Start a new game](https://github.com/ankit2003A/ankit2003A/issues/new?title=ttt%3A%20new&body=Just%20press%20%2A%2ACreate%2A%2A.%20The%20AI%20replies%20and%20updates%20the%20board%20on%20the%20profile%20within%20about%20a%20minute.) · <sub>Each move opens a GitHub issue. A GitHub Action plays the AI's reply, updates this board and closes the issue.</sub>
 
