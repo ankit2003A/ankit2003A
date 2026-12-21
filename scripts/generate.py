@@ -159,7 +159,7 @@ def hero():
     y0, step, t = 205, 34, 0.6
     for i, (tag, text, col) in enumerate(lines):
         y = y0 + i * step
-        width = 70 + len(text) * 10.4
+        width = 110 + len(text) * 11.6
         body.append(f'<clipPath id="c{i}"><rect x="48" y="{y-22}" width="0" height="32">'
                     f'<animate attributeName="width" from="0" to="{width:.0f}" begin="{t:.2f}s" '
                     f'dur="{0.9 + len(text)*0.018:.2f}s" fill="freeze" calcMode="spline" '
@@ -380,10 +380,31 @@ def ago(iso):
     return "just now"
 
 
+# Fallback one-liners for repos without a GitHub description.
+TAGLINES = {
+    "portfolio-Ankit": "animated portfolio · scroll-driven 3D",
+    "VANI": "personal JARVIS-style voice assistant",
+    "SummaBrowse": "OCR + NLP document summariser",
+    "Ask-Ace": "RAG study assistant with page citations",
+    "OmniCompare": "AI-powered side-by-side comparison",
+    "ExamFodge-AI": "AI exam preparation helper",
+    "RAG-Chatbot-WattMonk": "retrieval-augmented chatbot",
+    "AI-Campaign-Generator-Indigo": "AI marketing campaign generator",
+    "frontend-Indigo": "campaign generator front end",
+    "Invoice-Extractor": "LLM invoice data extraction",
+    "Agenda-Hub": "unified Zoom / Meet / Teams scheduler",
+    "House-Price-Prediction": "regression model for house prices",
+    "Hourly-Energy-Consumption-": "time-series energy forecasting",
+    "Skin-cancer": "CNN skin-lesion classifier",
+}
+HIDE = {"newww"}
+
+
 def log(user):
     """What I've pushed recently, as a live server log."""
     W = 1200
-    repos = [r for r in user["repositories"]["nodes"] if r["name"] != USER][:6]
+    repos = [r for r in user["repositories"]["nodes"]
+             if r["name"] != USER and r["name"] not in HIDE][:6]
     H = 62 + 34 * len(repos)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     body = [frame(W, H, f"tail -f ~/shipping.log · refreshed {stamp}")]
@@ -391,7 +412,7 @@ def log(user):
     for i, r in enumerate(repos):
         lang = (r["primaryLanguage"] or {}).get("name", "—")
         col = (r["primaryLanguage"] or {}).get("color") or DIM
-        desc = (r["description"] or "").strip() or "commit pushed"
+        desc = (r["description"] or "").strip() or TAGLINES.get(r["name"], "new commits")
         if len(desc) > 58:
             desc = desc[:57] + "…"
         beg = 0.3 + i * 0.35
@@ -402,9 +423,9 @@ def log(user):
                     f'<tspan x="130" fill="{GREEN}">PUSH</tspan>'
                     f'<tspan x="190" fill="{CYAN}">{escape(r["name"])}</tspan>'
                     f'<tspan x="520" fill="{TEXT}">{escape(desc)}</tspan></text>'
-                    f'<circle cx="1110" cy="{y-5}" r="5" fill="{col}"/>'
-                    f'<text x="1124" y="{y}" font-family="{MONO}" font-size="12" fill="{DIM}">'
-                    f'{escape(lang[:8])}</text></g>')
+                    f'<circle cx="1068" cy="{y-5}" r="5" fill="{col}"/>'
+                    f'<text x="1082" y="{y}" font-family="{MONO}" font-size="12" fill="{DIM}">'
+                    f'{escape(lang[:10])}</text></g>')
         y += 34
     write("log.svg", svg(W, H, "".join(body), EDGE))
 
