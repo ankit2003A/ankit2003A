@@ -32,18 +32,22 @@ THEMES = {
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 
 PROJECTS = [
-    ("ask", "Ask &amp; Ace", "AI study assistant",
-     ["RAG answers from your PDFs with", "page-level citations; generates and", "marks practice tests server-side."],
+    ("ask", "Ask &amp; Ace", "AI study assistant · RAG",
+     ["Answers questions from your PDFs with page-level citations and", "refuses to go beyond the document. Generates practice tests,",
+      "marks them server-side and links each mistake to its page."],
      ["FastAPI", "React", "ChromaDB", "Groq", "Docker"], "ask-and-ace.onrender.com"),
-    ("summa", "SummaBrowse", "AI document summariser",
-     ["Extracts text from PDFs and scanned", "images with OCR, then summarises", "it in one workflow."],
+    ("summa", "SummaBrowse", "AI document summariser · OCR",
+     ["Extracts text from PDFs and scanned images with Tesseract OCR,", "then summarises it. Handles PDFs, scans and transcripts in a",
+      "single workflow; containerised and deployed on Render."],
      ["Flask", "Tesseract OCR", "NLP", "Docker"], "summabrowse.onrender.com"),
     ("agenda", "Agenda Hub", "Unified meeting scheduler",
-     ["One interface to schedule meetings", "across Zoom, Google Meet and", "Microsoft Teams."],
+     ["One interface to schedule and manage meetings across Zoom,", "Google Meet and Microsoft Teams, with a Node.js/Express",
+      "backend and Firebase."],
      ["TypeScript", "Node.js", "Express", "Firebase"], "agenda-hub.vercel.app"),
     ("omni", "OmniCompare", "AI comparison tool",
-     ["AI-assisted side-by-side", "comparison of products and", "options."],
-     ["Python", "LLM APIs"], "omni-compare.vercel.app"),
+     ["Compares products and options side by side using LLMs,", "turning scattered information into a structured,",
+      "readable comparison."],
+     ["Python", "LLM APIs", "Vercel"], "omni-compare.vercel.app"),
 ]
 
 SKILLS = [
@@ -198,15 +202,19 @@ def experience(t):
 
 def project(p, t):
     key, name, kind, lines, stack, url = p
-    W, H = 490, 220
+    W, H = 490, 236
+    initials = {"ask": "A&amp;A", "summa": "SB", "agenda": "AH", "omni": "OC"}[key]
     b = [card(W, H, t), topbar(W),
-         text(24, 46, name, t, 19, 700),
-         text(24, 68, kind, t, 13, 500, t["accent"])]
+         f'<rect x="22" y="26" width="44" height="44" rx="10" fill="url(#grad)"/>',
+         text(44, 53, initials, t, 14, 700, "#ffffff", "middle"),
+         text(80, 45, name, t, 19, 700),
+         text(80, 66, kind, t, 12.5, 500, t["accent"])]
     for i, ln in enumerate(lines):
-        b.append(text(24, 98 + i * 20, escape(ln), t, 13.5, 400, t["muted"]))
-    chip_svg, _ = chips(24, 168, stack, t, W - 24, 11.5, 6, 22)
+        b.append(text(22, 102 + i * 20, escape(ln), t, 13, 400, t["muted"]))
+    b.append(f'<line x1="22" y1="172" x2="{W-22}" y2="172" stroke="{t["line"]}"/>')
+    chip_svg, _ = chips(22, 186, stack, t, W - 120, 11, 6, 22)
     b.append(chip_svg)
-    b.append(text(W - 24, 46, f"{url} ↗", t, 12, 500, t["muted"], "end"))
+    b.append(text(W - 22, 202, "Live demo ↗", t, 12.5, 600, t["accent"], "end"))
     return svg(W, H, "".join(b), grad(t))
 
 
