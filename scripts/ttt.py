@@ -228,7 +228,7 @@ def readme_section(st):
     prompt = (f"**{result[w]} Start a new game to play again.**" if w
               else "**Click a square to make your move:**")
     return f"""<!--TTT:START-->
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ttt-dark.svg?v={rev}"><img src="assets/ttt-light.svg?v={rev}" width="100%" alt="Tic-tac-toe against a minimax AI"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ttt/board-{rev}-dark.svg"><img src="assets/ttt/board-{rev}-light.svg" width="100%" alt="Tic-tac-toe against a minimax AI"></picture>
 
 <div align="center">
 
@@ -243,8 +243,13 @@ def readme_section(st):
 
 
 def render(st):
+    # A new filename for every move, so GitHub's image cache can never show a stale board.
+    folder = os.path.join(ROOT, "assets", "ttt")
+    os.makedirs(folder, exist_ok=True)
+    for old in os.listdir(folder):
+        os.remove(os.path.join(folder, old))
     for name, t in THEMES.items():
-        with open(os.path.join(ROOT, "assets", f"ttt-{name}.svg"), "w", encoding="utf-8") as f:
+        with open(os.path.join(folder, f"board-{st.get('rev', 0)}-{name}.svg"), "w", encoding="utf-8") as f:
             f.write(board_svg(st, t))
     path = os.path.join(ROOT, "README.md")
     readme = open(path, encoding="utf-8").read()

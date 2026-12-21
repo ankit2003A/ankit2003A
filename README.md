@@ -44,7 +44,7 @@ I build **Python/FastAPI backends and LLM applications**, including retrieval-au
 ### Play against my AI
 
 <!--TTT:START-->
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ttt-dark.svg?v=1"><img src="assets/ttt-light.svg?v=1" width="100%" alt="Tic-tac-toe against a minimax AI"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ttt/board-2-dark.svg"><img src="assets/ttt/board-2-light.svg" width="100%" alt="Tic-tac-toe against a minimax AI"></picture>
 
 <div align="center">
 

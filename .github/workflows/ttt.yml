@@ -26,7 +26,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/ttt.py "$TITLE" "$LOGIN" > /tmp/msg.txt
-            git add README.md assets/ttt-*.svg data/ttt.json
+            git add -A README.md assets/ttt data/ttt.json
             git diff --cached --quiet || git commit -qm "ttt: move by @$LOGIN"
             if git push -q origin HEAD:main; then break; fi
             sleep $((attempt * 2))
