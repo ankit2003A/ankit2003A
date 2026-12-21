@@ -150,7 +150,7 @@ def stats(user, t):
                (str(user["repositories"]["totalCount"]), "original public repositories")]
     b = [card(W, H, t),
          f'<text x="30" y="38" font-family="{SANS}" font-size="15" font-weight="600" fill="{t["text"]}">'
-         f'GitHub activity</text>']
+         f'Public activity</text>']
     for i, (val, label) in enumerate(metrics):
         x = 30 + i * 230
         b.append(f'<text x="{x}" y="88" font-family="{SANS}" font-size="32" font-weight="600" '
