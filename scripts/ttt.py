@@ -198,7 +198,7 @@ def board_svg(st, t):
 
 def issue_link(title, label):
     from urllib.parse import quote
-    body = quote("Just press **Submit new issue**. The AI will reply on the profile within about a minute.")
+    body = quote("Just press **Create**. The AI replies and updates the board on the profile within about a minute.")
     return f"[{label}](https://github.com/{REPO}/issues/new?title={quote(title)}&body={body})"
 
 
