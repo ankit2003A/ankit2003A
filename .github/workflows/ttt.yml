@@ -1,0 +1,48 @@
+name: tic-tac-toe
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  move:
+    if: startsWith(github.event.issue.title, 'ttt:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Play
+        id: play
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          LOGIN: ${{ github.event.issue.user.login }}
+        run: python scripts/ttt.py "$TITLE" "$LOGIN"
+      - name: Commit
+        env:
+          LOGIN: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/ttt-*.svg data/ttt.json
+          git diff --cached --quiet || git commit -m "ttt: move by @$LOGIN"
+          git pull --rebase origin main
+          git push
+      - name: Reply and close
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MSG: ${{ steps.play.outputs.message }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" \
+            --body "$MSG See the board: https://github.com/${GITHUB_REPOSITORY_OWNER}#play-against-my-ai"
+          gh issue close "$NUM" --repo "$GITHUB_REPOSITORY"

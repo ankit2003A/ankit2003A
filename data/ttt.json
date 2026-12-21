@@ -1,0 +1,12 @@
+{
+  "board": "         ",
+  "players": [],
+  "last": "",
+  "stats": {
+    "games": 0,
+    "human": 0,
+    "ai": 0,
+    "draw": 0
+  },
+  "recent": []
+}
