@@ -1,59 +1,45 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="Ankit Verma, AI Application Developer, Generative AI and Python Backend">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Ankit Verma, AI Application Developer"></picture>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-ankit--portfolio-0969da?style=flat-square)](https://ankit-portfolio-frontend.onrender.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-ankit--verma01-0a66c2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ankit-verma01)
-[![Email](https://img.shields.io/badge/Email-av2322003%40gmail.com-555555?style=flat-square&logo=gmail&logoColor=white)](mailto:av2322003@gmail.com)
+<p align="center">
+  <a href="https://ankit-portfolio-frontend.onrender.com"><img src="https://img.shields.io/badge/Portfolio-0969da?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/ankit-verma01"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="mailto:av2322003@gmail.com"><img src="https://img.shields.io/badge/Email-av2322003%40gmail.com-2f81f7?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+</p>
 
-I build Python/FastAPI backends and LLM applications, including retrieval-augmented generation with source citations, prompt engineering and multi-agent workflows. I ship them with Docker and automated tests. I'm a 2025 B.Tech Computer Science (AI & ML) graduate with 1.5+ years of experience across fintech API integration, web development and AI/ML projects.
+I build **Python/FastAPI backends and LLM applications**, including retrieval-augmented generation with source citations, prompt engineering and multi-agent workflows. I ship them with Docker and automated tests. My background includes integrating **30+ bank and money-exchange APIs** for a fintech platform.
 
-### Experience
+<br/>
 
-| Role | Organisation | Period |
-|---|---|---|
-| **Web Developer** | Baking AI (AI marketing agency), remote | Jun 2026 – present |
-| **Python Developer** | Distinct Infotech Solutions, Kochi | Jun 2025 – Oct 2025 |
-| **Freelance AI/ML Developer** | Remote | Nov 2023 – Jul 2024 |
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" width="100%" alt="Experience timeline"></picture>
 
-- **Baking AI:** build and maintain client websites, run bakingai.com and its SEO, and handle domain and hosting migrations.
-- **Distinct Infotech Solutions:** customised Python integration logic for 30+ bank and money-exchange APIs, then tested REST/SOAP flows in Postman and SoapUI.
-- **Freelance:** delivered 7+ AI/ML projects in predictive analytics, NLP and computer vision.
+<br/>
 
-### Selected projects
+<p align="center">
+<a href="https://ask-and-ace.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ask-dark.svg"><img src="assets/project-ask-light.svg" width="49%" alt="Ask & Ace"></picture></a>
+<a href="https://summabrowse.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-summa-dark.svg"><img src="assets/project-summa-light.svg" width="49%" alt="SummaBrowse"></picture></a>
+<br/>
+<a href="https://agenda-hub.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-agenda-dark.svg"><img src="assets/project-agenda-light.svg" width="49%" alt="Agenda Hub"></picture></a>
+<a href="https://omni-compare.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-omni-dark.svg"><img src="assets/project-omni-light.svg" width="49%" alt="OmniCompare"></picture></a>
+</p>
+<p align="center"><sub>Click a card to open the live app · <a href="https://github.com/ankit2003A/Ask-Ace">Ask & Ace source</a> · <a href="https://github.com/ankit2003A/SummaBrowse">SummaBrowse source</a> · <a href="https://github.com/ankit2003A/Agenda-Hub">Agenda Hub source</a> · <a href="https://github.com/ankit2003A/OmniCompare">OmniCompare source</a></sub></p>
 
-| Project | Description | Stack |
-|---|---|---|
-| **Ask & Ace**<br>[Live](https://ask-and-ace.onrender.com) · [Code](https://github.com/ankit2003A/Ask-Ace) | PDF study assistant: RAG answers with page-level citations, plus generated practice tests that are marked server-side | FastAPI, React, ChromaDB, Groq, Docker |
-| **SummaBrowse**<br>[Live](https://summabrowse.onrender.com) · [Code](https://github.com/ankit2003A/SummaBrowse) | Extracts text from PDFs and scanned images with OCR, then summarises it | Flask, Tesseract OCR, NLP, Docker |
-| **Agenda Hub**<br>[Live](https://agenda-hub.vercel.app) · [Code](https://github.com/ankit2003A/Agenda-Hub) | Single scheduling interface for Zoom, Google Meet and Microsoft Teams | TypeScript, Node.js, Express, Firebase |
-| **OmniCompare**<br>[Live](https://omni-compare.vercel.app) · [Code](https://github.com/ankit2003A/OmniCompare) | AI-assisted side-by-side comparison | Python |
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg"><img src="assets/pipeline-light.svg" width="100%" alt="Ask & Ace RAG pipeline"></picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
-  <img src="assets/pipeline-light.svg" width="100%" alt="Ask & Ace retrieval-augmented generation pipeline">
-</picture>
+<br/>
 
-### Technical skills
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" width="100%" alt="Technical skills"></picture>
 
-| Area | Tools |
-|---|---|
-| Generative AI | LLM APIs (OpenAI, Groq), prompt engineering, RAG, embeddings, ChromaDB, AI agents |
-| Python & APIs | Python, FastAPI, Flask, REST & SOAP, WebSockets, JWT/OAuth, pytest, Postman, SoapUI |
-| Machine learning | scikit-learn, TensorFlow, CNNs, NLP, computer vision, Tesseract OCR |
-| Data | PostgreSQL, MySQL, SQLite, MongoDB, Firebase |
-| Delivery | Docker, Render, Vercel, Git, GitHub Actions |
-| Web | React, TypeScript, JavaScript, Node.js, Express |
+<br/>
 
-### GitHub activity
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,fastapi,flask,react,ts,nodejs,express,postgres,mongodb,sqlite,firebase,tensorflow,sklearn,docker,githubactions,git,vercel,postman&perline=18" alt="Tech stack icons">
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" width="100%" alt="GitHub activity">
-</picture>
+<br/>
 
-<sub>This panel is generated from the GitHub API by <a href="scripts/generate.py">scripts/generate.py</a> and refreshed daily by a GitHub Action. It counts public activity only.</sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="Public GitHub activity"></picture>
+
+<p align="center"><sub>Generated from the GitHub API by <a href="scripts/generate.py">scripts/generate.py</a> and refreshed daily by a GitHub Action. It counts public activity only.</sub></p>
 
 ### Education & achievements
 
