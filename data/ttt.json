@@ -1,9 +1,9 @@
 {
-  "board": "O X X O  ",
+  "board": "O XXXOO  ",
   "players": [
     "ankit2003A"
   ],
-  "last": "@ankit2003A played 3 \u00b7 AI replied 7",
+  "last": "@ankit2003A played 4 \u00b7 AI replied 6",
   "stats": {
     "games": 0,
     "human": 0,
