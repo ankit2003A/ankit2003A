@@ -96,6 +96,7 @@ def finish(st, result, login):
 
 
 def play(st, title, login):
+    st["rev"] = st.get("rev", 0) + 1
     b = list(st["board"])
     if re.search(r"ttt:\s*new", title, re.I):
         st.update(board=" " * 9, players=[], last=f"@{login} started a new game")
@@ -221,12 +222,17 @@ def readme_section(st):
         rows.append("| " + " | ".join(cells) + " |")
     table = "| | | |\n|:-:|:-:|:-:|\n" + "\n".join(rows)
     new_game = issue_link("ttt: new", "🔄 Start a new game")
+    rev = st.get("rev", 0)
+    result = {"X": "🏆 You beat the AI!", "O": "The AI won this game.", "draw": "Game over: it's a draw."}
+    w = winner(b)[0]
+    prompt = (f"**{result[w]} Start a new game to play again.**" if w
+              else "**Click a square to make your move:**")
     return f"""<!--TTT:START-->
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ttt-dark.svg"><img src="assets/ttt-light.svg" width="100%" alt="Tic-tac-toe against a minimax AI"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ttt-dark.svg?v={rev}"><img src="assets/ttt-light.svg?v={rev}" width="100%" alt="Tic-tac-toe against a minimax AI"></picture>
 
 <div align="center">
 
-**Click a square to make your move:**
+{prompt}
 
 {table}
 
