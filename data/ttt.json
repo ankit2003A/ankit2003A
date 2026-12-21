@@ -1,21 +1,26 @@
 {
-  "board": "XOX OOOXX",
+  "board": "XOXXOOOXX",
   "players": [
     "ankit2003A"
   ],
-  "last": "@ankit2003A played 3 \u00b7 AI replied 6",
+  "last": "@ankit2003A played 4",
   "stats": {
-    "games": 1,
+    "games": 2,
     "human": 0,
     "ai": 0,
-    "draw": 1
+    "draw": 2
   },
   "recent": [
     {
       "login": "ankit2003A",
       "result": "draw",
       "date": "2026-12-21"
+    },
+    {
+      "login": "ankit2003A",
+      "result": "draw",
+      "date": "2026-12-21"
     }
   ],
-  "rev": 8
+  "rev": 9
 }
