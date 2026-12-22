@@ -1,9 +1,7 @@
 {
-  "board": "XOXXOOOXX",
-  "players": [
-    "ankit2003A"
-  ],
-  "last": "@ankit2003A played 4",
+  "board": "         ",
+  "players": [],
+  "last": "@AnanyaShukla0007 started a new game",
   "stats": {
     "games": 2,
     "human": 0,
@@ -22,5 +20,5 @@
       "date": "2026-12-21"
     }
   ],
-  "rev": 9
+  "rev": 10
 }
