@@ -22,13 +22,13 @@ from html import escape
 USER = os.environ.get("GH_USER", "ankit2003A")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 
-THEMES = {
-    "dark": {"bg": "#0d1117", "panel": "#161b22", "line": "#30363d", "text": "#e6edf3",
-             "muted": "#8b949e", "accent": "#2f81f7", "accent2": "#a371f7", "chip": "#1f2a3a",
-             "chiptext": "#9ecbff", "heat": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]},
-    "light": {"bg": "#ffffff", "panel": "#f6f8fa", "line": "#d0d7de", "text": "#1f2328",
-              "muted": "#59636e", "accent": "#0969da", "accent2": "#8250df", "chip": "#ddf4ff",
-              "chiptext": "#0550ae", "heat": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]},
+THEMES = {  # same palette as the dark.svg / light.svg hero
+    "dark": {"bg": "#0B1220", "panel": "#0F172A", "line": "#2A3750", "text": "#F8FAFC",
+             "muted": "#94A3B8", "accent": "#22D3EE", "accent2": "#A78BFA", "chip": "#1E293B",
+             "chiptext": "#A5F3FC", "heat": ["#1A2436", "#0E4A5C", "#0E7490", "#06B6D4", "#67E8F9"]},
+    "light": {"bg": "#FFFFFF", "panel": "#F8FAFC", "line": "#CBD5E1", "text": "#0F172A",
+              "muted": "#475569", "accent": "#0E7490", "accent2": "#7C3AED", "chip": "#EFF6FF",
+              "chiptext": "#1D4ED8", "heat": ["#E8EEF5", "#A5F3FC", "#22D3EE", "#0891B2", "#155E75"]},
 }
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 

@@ -1,4 +1,8 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Ankit Verma, AI Application Developer"></picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./light.svg">
+  <img src="./dark.svg" width="100%" alt="Ankit Verma, AI Application Developer. Web Developer at Baking AI, Gurugram, India. Focus: RAG, LLM apps, AI agents and REST APIs with Python and FastAPI.">
+</picture>
 
 <p align="center">
   <a href="https://ankit-portfolio-frontend.onrender.com"><img src="https://img.shields.io/badge/Portfolio-0969da?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
@@ -6,13 +10,15 @@
   <a href="mailto:av2322003@gmail.com"><img src="https://img.shields.io/badge/Email-av2322003%40gmail.com-2f81f7?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
+### About
+
 I build **Python/FastAPI backends and LLM applications**, including retrieval-augmented generation with source citations, prompt engineering and multi-agent workflows. I ship them with Docker and automated tests. My background includes integrating **30+ bank and money-exchange APIs** for a fintech platform.
 
-<br/>
+### Experience
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" width="100%" alt="Experience timeline"></picture>
 
-<br/>
+### Featured projects
 
 <p align="center">
 <a href="https://ask-and-ace.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ask-dark.svg"><img src="assets/project-ask-light.svg" width="49%" alt="Ask & Ace"></picture></a>
@@ -25,7 +31,7 @@ I build **Python/FastAPI backends and LLM applications**, including retrieval-au
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg"><img src="assets/pipeline-light.svg" width="100%" alt="Ask & Ace RAG pipeline"></picture>
 
-<br/>
+### Engineering stack
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" width="100%" alt="Technical skills"></picture>
 
@@ -35,7 +41,7 @@ I build **Python/FastAPI backends and LLM applications**, including retrieval-au
   <img src="https://skillicons.dev/icons?i=python,fastapi,flask,react,ts,nodejs,express,postgres,mongodb,sqlite,firebase,tensorflow,sklearn,docker,githubactions,git,vercel,postman&perline=18" alt="Tech stack icons">
 </p>
 
-<br/>
+### GitHub activity
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="Public GitHub activity"></picture>
 
