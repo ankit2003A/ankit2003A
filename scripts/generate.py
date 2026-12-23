@@ -7,6 +7,7 @@ skills      – grouped skill chips (static)
 pipeline    – Ask & Ace architecture (static)
 social-*    – animated link buttons (static)
 orbit       – tech stack orbiting the core (static)
+road, drops – career road and supply-drop strips (static)
 games       – animated scenes for the games I play (static)
 graphs      – weekly contribution line + language donut (refreshed daily)
 stats       – real public GitHub activity from the GraphQL API (refreshed daily)
@@ -22,6 +23,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 
+import scenes
 from pixel import THEMES, frame, px, sprite
 
 USER = os.environ.get("GH_USER", "ankit2003A")
@@ -217,7 +219,7 @@ def project(p, t):
          text(fx + 94, fy + 19, url, t, 11, 400, t["muted"])]
     ty = fy + ih + 30 + 34
     q = [k[0] for k in PROJECTS].index(key) + 1
-    body = [px(W - 26, ty - 13, f"QUEST {q}", 11, t["gold"], "end"), text(24, ty, name, t, 19, 700), text(24, ty + 22, kind, t, 13, 500, t["accent"])]
+    body = [px(W - 26, ty - 13, f"DROP {q}", 11, t["gold"], "end"), text(24, ty, name, t, 19, 700), text(24, ty + 22, kind, t, 13, 500, t["accent"])]
     for i, ln in enumerate(lines):
         body.append(text(24, ty + 50 + i * 20, escape(ln), t, 13.5, 400, t["muted"]))
     chip_svg, _ = chips(24, ty + 108, stack, t, W - 24, 11.5, 6, 22)
@@ -300,6 +302,8 @@ def shooter(weeks, hx, hy, cell, gap, W, t):
     return "".join(out)
 
 
+ROAD = [("2023-24", "Freelance AI/ML"), ("2025", "Distinct Infotech"), ("2026-NOW", "Baking AI")]
+CUT = '<clipPath id="sc"><path d="M17 1.5H998.5V209L983 224.5H1.5V17Z"/></clipPath>'
 ACHIEVEMENTS = [
     ("trophy", "Innovative Bharat 2.0", "Winner, national innovation competition, 2024"),
     ("star", "Smart India Hackathon", "Lead coordinator for 30+ participants, 2024"),
@@ -312,74 +316,47 @@ ACHIEVEMENTS = [
 
 def games(t):
     """Two original animated scenes for the genres I play; game names live in the README text."""
-    W, H, w, h, loop = 1000, 330, 462, 226, 'repeatCount="indefinite"'
+    W, H, w, h = 1000, 330, 462, 226
     b = [card(W, H, t), px(30, 24, "MY GAMES", 14, t["accent2"])]
-    move = lambda v, d, kind="translate", more="": (f'<animateTransform attributeName="transform" type="{kind}" values="{v}" '
-                                                    f'dur="{d}s" {more}{loop}/>')
-    # scene 1: air drop onto an island while the safe zone closes in
-    a = ['<rect width="462" height="226" fill="url(#sky)"/>']
-    for i, (y, d, sc) in enumerate([(34, 38, 1), (84, 52, .7), (58, 45, .5)]):
-        a.append(f'<g>{move(f"{-120-i*90} {y};{w+60} {y}", d, more=f"""begin="-{i*15+8}s" """)}<path transform="scale({sc})" '
-                 f'd="M0 24h110v-10h-20v-10h-40v8h-30v6h-20z" fill="#fff" opacity=".35"/></g>')
-    a.append('<path d="M0 226V190l40-14 50 6 44-30 38 14 46-34 60 30 50-10 54 26 80-8v56z" fill="#1F6B4F"/>'
-             '<path d="M0 226v-18l70-10 90 8 80-16 100 16 122-10v30z" fill="#134A3A"/>')
-    for x in (30, 78, 126, 214, 268, 330, 392, 436):
-        a.append(f'<path d="M{x} 212h4v-8h8l-6-9h4l-8-13-8 13h4l-6 9h8z" fill="#0B3328"/>')
-    a.append(f'<g>{move("-120 26;520 14", 11)}<path d="M0 12l14-6h52l10-12h8l-4 14 14 4-14 6H16z" fill="#2B3550"/>'
-             f'<path d="M36 12h20l-14 16h-8z" fill="#1B2338"/></g>')
-    for i, (x, d) in enumerate([(120, 11), (215, 11), (305, 11)]):
-        k = .22 + i * .15
-        a.append(f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{k:.2f};{k+.02:.2f};.94;1" dur="{d}s" {loop}/>'
-                 f'<g><animateTransform attributeName="transform" type="translate" values="{x} 34;{x} 34;{x+18} 176;{x+18} 176" '
-                 f'keyTimes="0;{k:.2f};.92;1" dur="{d}s" {loop}/><g>{move("-7;7;-7", 2.4+i*.3, "rotate")}'
-                 f'<path d="M-20 0a20 17 0 0 1 40 0l-7-4-6 4-7-4-7 4-6-4z" fill="{["#FF8A3D", "#FFD23F", "#22E6FF"][i]}"/>'
-                 f'<path d="M-19 0L0 24 19 0M-7 0L0 24 7 0" stroke="#fff" stroke-width=".8" fill="none"/>'
-                 f'<path d="M-3 22h6v8h-6zM-3 30h2v6h-2zM1 30h2v6h-2z" fill="#1B2338"/></g></g></g>')
-    a.append('<g transform="translate(376 14)"><rect width="72" height="72" fill="#0C0718" fill-opacity=".8" stroke="#fff" stroke-opacity=".6"/>'
-             '<path d="M10 50l8-28 20-10 22 12 4 24-20 14-22-2z" fill="#1F6B4F"/>'
-             f'<circle cx="38" cy="38" r="32" fill="none" stroke="#fff" stroke-width="2"><animate attributeName="r" '
-             f'values="32;32;21;21;11;11;32" keyTimes="0;.15;.35;.5;.7;.92;1" dur="11s" {loop}/></circle>'
-             f'<circle cx="38" cy="38" r="3" fill="#FFD23F"><animate attributeName="r" values="3;5;3" dur="1s" {loop}/></circle></g>')
-    # scene 2: night drive through an endless city
-    c = ['<rect width="462" height="226" fill="url(#night)"/><circle cx="96" cy="48" r="20" fill="#F5F0FF" opacity=".9"/>']
-    for layer, (seed, base, col, dur, win) in enumerate([(7, 150, "#2B1B57", 40, "#7C5CD6"), (3, 172, "#160D33", 20, "#FFD23F")]):
-        tile, x, n = "", 0, seed
-        while x < w:
-            n = (n * 1103 + 377) % 9973
-            bw = min(34 + n % 28, w - x)
-            bh = 40 + n % (70 if layer else 95)
-            tile += f'<path d="M{x} {base}V{base-bh}h{bw}V{base}z" fill="{col}"/>'
-            for wy in range(base - bh + 8, base - 8, 13):
-                for wx in range(x + 6, x + bw - 6, 11):
-                    n = (n * 1103 + 377) % 9973
-                    if n % 3 == 0:
-                        tile += f'<path d="M{wx} {wy}h4v5h-4z" fill="{win}" opacity=".8"/>'
-            x += bw
-        c.append(f'<g>{move(f"0 0;{-w} 0", dur)}{tile}<g transform="translate({w} 0)">{tile}</g></g>')
-    c.append('<rect y="172" width="462" height="54" fill="#0E0A1F"/><path d="M0 173h462" stroke="#FF3DCB" stroke-width="2"/>'
-             f'<path d="M0 206h520" stroke="#FFD23F" stroke-width="3" stroke-dasharray="26 26"><animate attributeName="stroke-dashoffset" '
-             f'values="0;52" dur=".45s" {loop}/></path>')
-    wheel = lambda x: (f'<g transform="translate({x} 32)"><circle r="9" fill="#05030C" stroke="#A99CCB" stroke-width="2"/><g>'
-                       f'{move("0;360", .5, "rotate")}<path d="M-6 0H6M0-6V6" stroke="#A99CCB" stroke-width="1.5"/></g></g>')
-    c.append(f'<g>{move("120 160;190 160;150 160;120 160", 9)}<path d="M118 20l110-14v34z" fill="url(#beam)"/>'
-             f'<path d="M0 30V18l22-4L40 2h34l20 13 24 5v12z" fill="#FF3DCB"/><path d="M30 14L43 5h13v9zM60 5h12l13 9H60z" fill="#22E6FF"/>'
-             f'<path d="M0 20h5v5H0z" fill="#FF4D4D"/><path d="M112 21h6v5h-6z" fill="#FFF3B0"/>{wheel(24)}{wheel(92)}</g>')
-    c.append('<g transform="translate(376 14)"><rect width="72" height="72" fill="#0C0718" fill-opacity=".85" stroke="#fff" stroke-opacity=".6"/>'
-             '<path d="M18 0v72M44 0v72M0 22h72M0 52h72" stroke="#5B4A94" stroke-width="4"/>'
-             f'<path id="gps" d="M18 72V52H44V22H72" fill="none" stroke="#9DFF3C" stroke-width="3" stroke-dasharray="6 4"><animate '
-             f'attributeName="stroke-dashoffset" values="20;0" dur="1s" {loop}/></path><circle r="4" fill="#fff"><animateMotion '
-             f'path="M18 72V52H44V22H72" dur="9s" {loop}/></circle></g>')
-    for i, (scene, title, sub) in enumerate([(a, "BATTLE ROYALE", "drop in, stay in the zone"), (c, "OPEN WORLD", "night drive, no loading screen")]):
+    for i, (scene, title, sub) in enumerate([
+            (scenes.island(w, (120, 215, 305)), "BATTLE ROYALE", "drop in, stay in the zone"),
+            (scenes.city(w), "OPEN WORLD", "night drive, no loading screen")]):
         x = 30 + i * 478
-        b.append(f'<g transform="translate({x} 56)"><g clip-path="url(#sc)">{"".join(scene)}</g><rect width="{w}" height="{h}" fill="none" '
+        b.append(f'<g transform="translate({x} 56)"><g clip-path="url(#sc)">{scene}</g><rect width="{w}" height="{h}" fill="none" '
                  f'stroke="{t["line"]}" stroke-width="2"/></g>' + px(x, 294, title, 12, t["accent"])
                  + text(x + w, 306, sub, t, 13, 400, t["muted"], "end"))
-    lin = lambda i, *cs: (f'<linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1">'
-                          + "".join(f'<stop offset="{k/(len(cs)-1)}" stop-color="{q}"/>' for k, q in enumerate(cs)) + '</linearGradient>')
-    defs = (lin("sky", "#2F6FA8", "#7DB9D9", "#E8D9A8") + lin("night", "#0B0620", "#2A1458", "#6B2A7E")
-            + '<linearGradient id="beam"><stop offset="0" stop-color="#FFF3B0" stop-opacity=".6"/><stop offset="1" stop-color="#FFF3B0" '
-              'stop-opacity="0"/></linearGradient>' + f'<clipPath id="sc"><rect width="{w}" height="{h}"/></clipPath>')
-    return svg(W, H, "".join(b), defs)
+    return svg(W, H, "".join(b), scenes.DEFS + f'<clipPath id="sc"><rect width="{w}" height="{h}"/></clipPath>')
+
+
+def career_road(t):
+    """The car passes one road sign per job, oldest first; each sign lights up as it goes by."""
+    W, H, LAP = 1000, 226, 12
+    b = ['<rect width="1000" height="226" fill="url(#night)"/>', scenes.skyline(W), scenes.road(W)]
+    for i, (year, org) in enumerate(ROAD):
+        x, k = 60 + i * 310, .12 + i * .28
+        b.append(f'<path d="M{x+30} 112v62M{x+230} 112v62" stroke="#A99CCB" stroke-width="5"/><rect x="{x}" y="36" width="260" height="78" '
+                 f'rx="4" fill="#0F5A3C" stroke="#fff" stroke-width="3"/><rect x="{x}" y="36" width="260" height="78" rx="4" fill="#9DFF3C" '
+                 f'opacity="0"><animate attributeName="opacity" values="0;0;.35;0;0" keyTimes="0;{k:.2f};{k+.06:.2f};{k+.2:.2f};1" '
+                 f'dur="{LAP}s" repeatCount="indefinite"/></rect>' + px(x + 130, 52, year, 14, "#FFD23F", "middle")
+                 + text(x + 130, 98, org, t, 17, 700, "#FFFFFF", "middle"))
+    b.append(f'<g>{scenes.move("-240 162;1010 162", LAP)}{scenes.car()}</g>')
+    return svg(W, H, f'<g clip-path="url(#sc)">{"".join(b)}</g><path d="M17 1.5H998.5V209L983 224.5H1.5V17Z" fill="none" '
+               f'stroke="{t["accent2"]}" stroke-width="2"/>', scenes.DEFS + CUT)
+
+
+def supply_drop(t):
+    """One parachuted crate per featured project."""
+    W, H = 1000, 226
+    b = [scenes.island(W, (), minimap=False)]
+    for i, p in enumerate(PROJECTS):
+        x = 130 + i * 247
+        b.append(f'<g><animateTransform attributeName="transform" type="translate" values="{x} 74;{x+8} 92;{x} 74" dur="{4+i*.6:.1f}s" '
+                 f'repeatCount="indefinite"/><g>{scenes.move("-3;3;-3", 3.4 + i*.4, "rotate")}<g transform="translate(0 -26) scale(2)">'
+                 f'{scenes.canopy(scenes.CHUTES[i])}</g><rect x="-80" y="20" width="160" height="56" fill="#8A4B1F" stroke="#3B1D0A" stroke-width="3"/>'
+                 f'<path d="M-80 34H80M-80 62H80" stroke="#3B1D0A" stroke-width="2"/><rect x="-74" y="37" width="148" height="22" fill="#1B2338"/>'
+                 + text(0, 53, p[1], t, 14, 700, "#FFFFFF", "middle") + '</g></g>')
+    return svg(W, H, f'<g clip-path="url(#sc)">{"".join(b)}</g><path d="M17 1.5H998.5V209L983 224.5H1.5V17Z" fill="none" '
+               f'stroke="{t["accent"]}" stroke-width="2"/>', scenes.DEFS + CUT)
 
 
 def achievements(t):
@@ -594,6 +571,8 @@ def main():
         write(f"graphs-{name}.svg", graphs(user, t, name))
         write(f"orbit-{name}.svg", orbit(t))
         write(f"games-{name}.svg", games(t))
+        write(f"road-{name}.svg", career_road(t))
+        write(f"drops-{name}.svg", supply_drop(t))
         write(f"achievements-{name}.svg", achievements(t))
         for i, item in enumerate(SOCIAL):
             write(f"social-{item[0]}-{name}.svg", social(item, t, i))

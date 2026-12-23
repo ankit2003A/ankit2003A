@@ -3,6 +3,7 @@
 import os
 from html import escape as esc
 
+import scenes
 from pixel import DATA, THEMES, frame, px, sprite
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -40,6 +41,24 @@ def gamepad(x, y, t):
             f'values="-4 80 48;4 80 48;-4 80 48" dur="5s" {LOOP}/></g></g>')
 
 
+def tag(s):
+    w = len(s) * 13 + 24
+    return f'<rect x="32" y="690" width="{w}" height="28" fill="#0C0718" fill-opacity=".8"/>' + px(44, 698, s, 13, "#FFD23F")
+
+
+def compass(cx, w, t):
+    names = {0: "N", 3: "NE", 6: "E", 9: "SE", 12: "S", 15: "SW", 18: "W", 21: "NW"}
+    step, ticks = 46, ""
+    for i in range(24 + w // 46 + 2):
+        k = i % 24
+        ticks += (f'<path d="M{i*step} 14v{8 if k in names else 5}" stroke="{t["muted"]}" stroke-width="1.5"/>'
+                  f'<text x="{i*step}" y="37" font-size="{14 if k in names else 11}" font-weight="{700 if k in names else 400}" '
+                  f'fill="{t["text"] if k in names else t["muted"]}" text-anchor="middle">{names.get(k, k*15)}</text>')
+    return (f'<clipPath id="cp"><rect x="{cx-w/2}" y="9" width="{w}" height="40"/></clipPath><g clip-path="url(#cp)"><g '
+            f'transform="translate({cx-w/2} 0)"><g>{ticks}<animateTransform attributeName="transform" type="translate" '
+            f'values="0 0;{-24*step} 0" dur="70s" {LOOP}/></g></g></g><path d="M{cx-6} 9h12l-6 8z" fill="{t["gold"]}"/>')
+
+
 def build(mode):
     t = THEMES[mode]
     dark = mode == "dark"
@@ -50,10 +69,9 @@ def build(mode):
         return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill or t["text"]}" font-weight="{w}" '
                 f'text-anchor="{anchor}"{extra}>{esc(s)}</text>')
 
-    A(f'<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="610" viewBox="0 0 1180 610" role="img" '
+    A(f'<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="740" viewBox="0 0 1180 740" role="img" '
       f'aria-label="{esc(LABEL)}" font-family="{MONO}"><title>Ankit Verma: player profile</title><defs>')
-    A(f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["bg"]}"/><stop offset="1" '
-      f'stop-color="{"#2A0F4F" if dark else "#E4D8FF"}"/></linearGradient>')
+    A(scenes.DEFS)
     A(f'<linearGradient id="ac" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1180" y2="0" spreadMethod="repeat">'
       + "".join(f'<stop offset="{i/4}" stop-color="{c}"/>' for i, c in enumerate(
           [t["accent"], t["accent2"], t["gold"], t["accent2"], t["accent"]]))
@@ -68,35 +86,30 @@ def build(mode):
       'stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="fm" maskUnits="userSpaceOnUse" x="32" y="96" width="436" '
       'height="380"><rect x="32" y="96" width="436" height="380" fill="url(#fv)"/></mask>')
     A(f'<pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5H4" stroke="{t["accent"]}" '
-      f'stroke-opacity=".05"/></pattern><clipPath id="fr"><path d="M30 8H1172V580L1150 602H8V30Z"/></clipPath>'
+      f'stroke-opacity=".05"/></pattern><clipPath id="fr"><path d="M30 8H1172V710L1150 732H8V30Z"/></clipPath>'
       f'<clipPath id="lp"><rect x="33" y="66" width="434" height="518"/></clipPath></defs>')
 
-    # arcade backdrop: starfield above, perspective floor rolling towards the viewer
-    A('<g clip-path="url(#fr)"><rect width="1180" height="610" fill="url(#bg)"/>')
-    for i in range(34):
-        x, y = (i * 337 + 61) % 1150 + 15, (i * 173 + 29) % 330 + 55
-        A(f'<rect x="{x}" y="{y}" width="2" height="2" fill="{t["accent"] if i % 3 else t["accent2"]}" opacity=".6"><animate '
-          f'attributeName="opacity" values=".7;.1;.7" dur="{2+i%5}s" {LOOP}/></rect>')
-    A(f'<g stroke="{t["accent2"]}" stroke-opacity=".45">')
-    A(f'<path fill="none" d="{"".join(f"M{590+k*34} 400L{590+k*150} 610" for k in range(-17, 18))}"/>')
-    for i in range(7):
-        k0, k1 = i / 7, (i + 1) / 7
-        y = lambda k: 400 + 210 * k * k
-        A(f'<path d="M0 0H1180" transform="translate(0 {y(k0):.0f})"><animateTransform attributeName="transform" type="translate" '
-          f'values="0 {y(k0):.1f};0 {y(k1):.1f}" dur="1.6s" {LOOP}/></path>')
-    A('</g>')
+    # backdrop: daytime island drop and night city drive take turns
+    day = (f'<rect width="1180" height="740" fill="url(#sky)"/><g transform="translate(8 506)">'
+           f'{scenes.island(1164, (90, 330, 560, 800, 980), minimap=False, sky=False)}</g>'
+           f'<g transform="translate(1076 632) scale(1.15)">{scenes.zone_map()}</g>' + tag("BATTLE ROYALE"))
+    night = (f'<rect width="1180" height="740" fill="url(#night)"/><g transform="translate(8 506)">'
+             f'{scenes.city(1164, minimap=False, sky=False, drive=(330, 640))}</g>'
+             f'<g transform="translate(1076 632) scale(1.15)">{scenes.gps_map()}</g>' + tag("OPEN WORLD"))
+    A(f'<g clip-path="url(#fr)">{day}<g>{night}<animate attributeName="opacity" values="0;0;1;1;0" '
+      f'keyTimes="0;.46;.5;.96;1" dur="24s" {LOOP}/></g>')
 
     # top HUD bar
-    A(f'<rect x="8" y="8" width="1164" height="42" fill="{t["bg"]}" fill-opacity=".85"/><path d="M8 50H1172" stroke="{t["line"]}"/>')
+    A(f'<rect x="8" y="8" width="1164" height="42" fill="{t["bg"]}" fill-opacity=".94"/><path d="M8 50H1172" stroke="{t["line"]}"/>')
     A(px(40, 22, "PLAYER 1", 14, t["accent"]))
     for i in range(3):
         A(f'<g>{sprite("heart", 172 + i*26, 21, 2, t["accent2"])}<animate attributeName="opacity" values="1;.45;1" '
           f'dur="1.6s" begin="{i*.2}s" {LOOP}/></g>')
-    A(tx(590, 34, "ankit2003A", 15, t["text"], 700, "middle"))
+    A(compass(582, 560, t))
     A(f'<circle cx="926" cy="29" r="4.5" fill="{t["good"]}"><animate attributeName="opacity" values="1;.3;1" dur="2s" {LOOP}/></circle>')
     A(px(1140, 23, "OPEN TO REMOTE", 14, t["good"], "end"))
 
-    A(frame(32, 65, 436, 520, t, 18, t["panel"], opacity=.90) + frame(484, 65, 664, 520, t, 18, t["panel"], opacity=.90))
+    A(frame(32, 65, 436, 520, t, 18, t["bg"], opacity=.95) + frame(484, 65, 664, 520, t, 18, t["bg"], opacity=.95))
 
     # portrait
     A('<g clip-path="url(#lp)"><rect x="33" y="66" width="434" height="518" fill="url(#lines)"/>')
@@ -178,7 +191,7 @@ def build(mode):
             x += w + 8
             k += 1
         y += 35
-    head(446, "ACTIVE QUESTS", 2.2)
+    head(446, "SUPPLY DROPS", 2.2)
     y = 480
     for i, (a, b) in enumerate(QUESTS):
         A(f'<g>{reveal(2.3+i*.1)}{tx(VX-16, y, a, 14, w=700, anchor="end")}{tx(VX, y, b, 14, t["muted"])}</g>')
@@ -186,7 +199,7 @@ def build(mode):
     A(f'<path d="M{L} 554.5H{R}" stroke="{t["line"]}"/>' + tx(L, 573, "github/ankit2003A", 12, t["muted"])
       + tx(744, 573, "in/ankit-verma01", 12, t["muted"], anchor="middle")
       + tx(R-14, 573, "ankit-portfolio-frontend.onrender.com", 12, t["muted"], anchor="end"))
-    A('</g><path d="M30 8.75H1171.25V580L1150 601.25H8.75V30Z" fill="none" stroke="url(#ac)" stroke-width="2.5"/></svg>')
+    A('</g><path d="M30 8.75H1171.25V710L1150 731.25H8.75V30Z" fill="none" stroke="url(#ac)" stroke-width="2.5"/></svg>')
     with open(os.path.join(ROOT, f"{mode}.svg"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(o))
 

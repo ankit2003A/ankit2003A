@@ -15,11 +15,15 @@
 
 Gamer and developer. I build **Python/FastAPI backends and LLM applications**, including retrieval-augmented generation with source citations, prompt engineering and multi-agent workflows. I ship them with Docker and automated tests. My background includes integrating **30+ bank and money-exchange APIs** for a fintech platform.
 
-### 🗺️ Campaign: experience
+### 🚗 Open-world campaign: experience
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/road-dark.svg"><img src="assets/road-light.svg" width="100%" alt="Career road: Freelance AI/ML 2023-24, Distinct Infotech 2025, Baking AI 2026 to now"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" width="100%" alt="Experience timeline"></picture>
 
-### ⚔️ Quests: featured projects
+### 🪂 Supply drops: featured projects
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/drops-dark.svg"><img src="assets/drops-light.svg" width="100%" alt="Parachuted crates: Ask and Ace, SummaBrowse, Agenda Hub, OmniCompare"></picture>
 
 <p align="center">
 <a href="https://ask-and-ace.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ask-dark.svg"><img src="assets/project-ask-light.svg" width="49%" alt="Ask & Ace"></picture></a>
