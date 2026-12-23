@@ -70,13 +70,13 @@ const g = {
     const N = this.road.length, P = []; let x = 0, dx = -a0.curve * frac, maxy = H + 10;
     for (let n = 0; n <= VIEW; n++) {
       const s = this.road[(base + n) % N], cz = n * SEG - frac * SEG, sc = cz > 1 ? DEPTH / cz : 0;
-      P.push({ s, sc, cz, X: W / 2 + sc * (x - this.x * ROAD) * W / 2, Y: HZ - sc * (s.y - camY) * H / 2 * 1.78, R: sc * ROAD * W / 2, clip: H + 10 });
+      P.push({ s, sc, cz, X: W / 2 + sc * (x - this.x * ROAD) * W / 2, Y: Math.round(HZ - sc * (s.y - camY) * H / 2 * 1.78), R: sc * ROAD * W / 2, clip: H + 10 });
       x += dx; dx += s.curve;
     }
     const quad = (x1, y1, w1, x2, y2, w2, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(x1 - w1, y1); c.lineTo(x1 + w1, y1); c.lineTo(x2 + w2, y2); c.lineTo(x2 - w2, y2); c.fill(); };
     for (let n = 1; n < VIEW; n++) {
       const p = P[n], q = P[n + 1]; p.clip = maxy; if (!p.sc || q.Y >= maxy || q.Y >= p.Y) continue;
-      const alt = Math.floor(p.s.i / 4) % 2, y1 = Math.min(p.Y, H + 400) + 1;
+      const alt = Math.floor(p.s.i / 4) % 2, y1 = Math.min(p.Y, H + 400);
       c.fillStyle = alt ? '#140A2C' : '#180D35'; c.fillRect(-10, q.Y, W + 20, Math.min(maxy, y1) - q.Y + 1);
       quad(p.X, y1, p.R * 1.07, q.X, q.Y, q.R * 1.07, alt ? '#FF3DCB' : '#22E6FF'); quad(p.X, y1, p.R, q.X, q.Y, q.R, p.s.gate ? '#E8FFD0' : alt ? '#231A3D' : '#271D45');
       if (alt) for (const l of [-1 / 3, 1 / 3]) quad(p.X + p.R * l, y1, p.R * .014, q.X + q.R * l, q.Y, q.R * .014, '#FFD23F');
