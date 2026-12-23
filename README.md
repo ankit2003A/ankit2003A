@@ -46,6 +46,12 @@ Gamer and developer. I build **Python/FastAPI backends and LLM applications**, i
 
 <p align="center"><sub>Generated from the GitHub API by <a href="scripts/generate.py">scripts/generate.py</a> and refreshed daily by a GitHub Action. It counts public activity only.</sub></p>
 
+### 🕹️ My games
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/games-dark.svg"><img src="assets/games-light.svg" width="100%" alt="Two animated scenes: a battle royale air drop and an open-world night drive"></picture>
+
+<p align="center"><b>PUBG</b> for the battle royale · <b>GTA 6</b> for the open world</p>
+
 ### Play against my AI
 
 <!--TTT:START-->
