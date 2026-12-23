@@ -314,18 +314,16 @@ ACHIEVEMENTS = [
 ]
 
 
-def games(t):
-    """Two original animated scenes for the genres I play; game names live in the README text."""
-    W, H, w, h = 1000, 330, 462, 226
-    b = [card(W, H, t), px(30, 24, "MY GAMES", 14, t["accent2"])]
-    for i, (scene, title, sub) in enumerate([
-            (scenes.island(w, (120, 215, 305)), "BATTLE ROYALE", "drop in, stay in the zone"),
-            (scenes.city(w), "OPEN WORLD", "night drive, no loading screen")]):
-        x = 30 + i * 478
-        b.append(f'<g transform="translate({x} 56)"><g clip-path="url(#sc)">{scene}</g><rect width="{w}" height="{h}" fill="none" '
-                 f'stroke="{t["line"]}" stroke-width="2"/></g>' + px(x, 294, title, 12, t["accent"])
-                 + text(x + w, 306, sub, t, 13, 400, t["muted"], "end"))
-    return svg(W, H, "".join(b), scenes.DEFS + f'<clipPath id="sc"><rect width="{w}" height="{h}"/></clipPath>')
+def game_card(t, which):
+    """Clickable card: animated scene, title and a play button. Links to the playable game on GitHub Pages."""
+    W, H, w, h = 490, 300, 462, 226
+    scene, title = ((scenes.island(w, (120, 215, 305)), "LAST DROP") if which == "drop" else (scenes.city(w), "NEON DRIVE"))
+    b = (card(W, H, t) + f'<g transform="translate(14 14)"><g clip-path="url(#sc)">{scene}</g><rect width="{w}" height="{h}" fill="none" '
+         f'stroke="{t["line"]}" stroke-width="2"/><g transform="translate({w/2} {h/2-14})"><circle r="30" fill="#0C0718" fill-opacity=".75" '
+         f'stroke="#fff" stroke-width="3"><animate attributeName="r" values="30;34;30" dur="1.6s" repeatCount="indefinite"/></circle>'
+         f'<path d="M-9 -14L15 0L-9 14Z" fill="#fff"/></g></g>' + px(24, 260, title, 16, t["accent2"])
+         + px(466, 262, "PLAY NOW", 12, t["good"], "end"))
+    return svg(W, H, b, scenes.DEFS + f'<clipPath id="sc"><rect width="{w}" height="{h}"/></clipPath>')
 
 
 def career_road(t):
@@ -570,7 +568,8 @@ def main():
         write(f"stats-{name}.svg", stats(user, t))
         write(f"graphs-{name}.svg", graphs(user, t, name))
         write(f"orbit-{name}.svg", orbit(t))
-        write(f"games-{name}.svg", games(t))
+        for g in ("drop", "drive"):
+            write(f"game-{g}-{name}.svg", game_card(t, g))
         write(f"road-{name}.svg", career_road(t))
         write(f"drops-{name}.svg", supply_drop(t))
         write(f"achievements-{name}.svg", achievements(t))

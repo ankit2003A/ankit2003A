@@ -52,9 +52,11 @@ Gamer and developer. I build **Python/FastAPI backends and LLM applications**, i
 
 ### 🕹️ My games
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/games-dark.svg"><img src="assets/games-light.svg" width="100%" alt="Two animated scenes: a battle royale air drop and an open-world night drive"></picture>
-
-<p align="center"><b>PUBG</b> for the battle royale · <b>GTA 6</b> for the open world</p>
+<p align="center">
+<a href="https://ankit2003a.github.io/ankit2003A/drop.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/game-drop-dark.svg"><img src="assets/game-drop-light.svg" width="49%" alt="Play Last Drop"></picture></a>
+<a href="https://ankit2003a.github.io/ankit2003A/drive.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/game-drive-dark.svg"><img src="assets/game-drive-light.svg" width="49%" alt="Play Neon Drive"></picture></a>
+</p>
+<p align="center"><sub>Click a card to play, on keyboard or phone. Inspired by the games I play: <b>PUBG</b> and <b>GTA 6</b>.</sub></p>
 
 ### Play against my AI
 
