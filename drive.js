@@ -77,7 +77,7 @@ const g = {
     for (let n = 1; n < VIEW; n++) {
       const p = P[n], q = P[n + 1]; p.clip = maxy; if (!p.sc || q.Y >= maxy || q.Y >= p.Y) continue;
       const alt = Math.floor(p.s.i / 4) % 2, y1 = Math.min(p.Y, H + 400);
-      c.fillStyle = alt ? '#140A2C' : '#180D35'; c.fillRect(-10, q.Y, W + 20, Math.min(maxy, y1) - q.Y + 1);
+      c.fillStyle = alt ? '#140A2C' : '#180D35'; c.fillRect(-10, q.Y, W + 20, Math.min(maxy, y1) - q.Y);
       quad(p.X, y1, p.R * 1.07, q.X, q.Y, q.R * 1.07, alt ? '#FF3DCB' : '#22E6FF'); quad(p.X, y1, p.R, q.X, q.Y, q.R, p.s.gate ? '#E8FFD0' : alt ? '#231A3D' : '#271D45');
       if (alt) for (const l of [-1 / 3, 1 / 3]) quad(p.X + p.R * l, y1, p.R * .014, q.X + q.R * l, q.Y, q.R * .014, '#FFD23F');
       maxy = q.Y;
