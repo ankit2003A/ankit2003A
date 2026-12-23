@@ -5,9 +5,10 @@
 </picture>
 
 <p align="center">
-  <a href="https://ankit-portfolio-frontend.onrender.com"><img src="https://img.shields.io/badge/Portfolio-0969da?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
-  <a href="https://www.linkedin.com/in/ankit-verma01"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:av2322003@gmail.com"><img src="https://img.shields.io/badge/Email-av2322003%40gmail.com-2f81f7?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+<a href="https://www.linkedin.com/in/ankit-verma01"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-linkedin-dark.svg"><img src="assets/social-linkedin-light.svg" width="24%" alt="LinkedIn"></picture></a>
+<a href="https://github.com/ankit2003A?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-github-dark.svg"><img src="assets/social-github-light.svg" width="24%" alt="GitHub repositories"></picture></a>
+<a href="mailto:av2322003@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-email-dark.svg"><img src="assets/social-email-light.svg" width="24%" alt="Email av2322003@gmail.com"></picture></a>
+<a href="https://ankit-portfolio-frontend.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-portfolio-dark.svg"><img src="assets/social-portfolio-light.svg" width="24%" alt="Portfolio website"></picture></a>
 </p>
 
 ### About
@@ -33,15 +34,13 @@ I build **Python/FastAPI backends and LLM applications**, including retrieval-au
 
 ### Engineering stack
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/orbit-dark.svg"><img src="assets/orbit-light.svg" width="100%" alt="Tech stack: Python, FastAPI, OpenAI, Docker, React, PostgreSQL, TensorFlow, TypeScript, Flask, MongoDB, scikit-learn, Node.js, Firebase, GitHub"></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" width="100%" alt="Technical skills"></picture>
 
-<br/>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,fastapi,flask,react,ts,nodejs,express,postgres,mongodb,sqlite,firebase,tensorflow,sklearn,docker,githubactions,git,vercel,postman&perline=18" alt="Tech stack icons">
-</p>
-
 ### GitHub activity
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graphs-dark.svg"><img src="assets/graphs-light.svg" width="100%" alt="Weekly contributions line graph and main language by repository"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="Public GitHub activity"></picture>
 

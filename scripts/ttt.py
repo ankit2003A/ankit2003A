@@ -21,10 +21,10 @@ REPO = "ankit2003A/ankit2003A"
 LINES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 THEMES = {
-    "dark": {"bg": "#0d1117", "panel": "#161b22", "line": "#30363d", "text": "#e6edf3",
-             "muted": "#8b949e", "x": "#2f81f7", "o": "#a371f7", "win": "#2da44e"},
-    "light": {"bg": "#ffffff", "panel": "#f6f8fa", "line": "#d0d7de", "text": "#1f2328",
-              "muted": "#59636e", "x": "#0969da", "o": "#8250df", "win": "#1a7f37"},
+    "dark": {"bg": "#0B1220", "panel": "#0F172A", "line": "#2A3750", "text": "#F8FAFC",
+             "muted": "#94A3B8", "x": "#22D3EE", "o": "#A78BFA", "win": "#34D399"},
+    "light": {"bg": "#FFFFFF", "panel": "#F8FAFC", "line": "#CBD5E1", "text": "#0F172A",
+              "muted": "#475569", "x": "#0E7490", "o": "#7C3AED", "win": "#047857"},
 }
 
 
