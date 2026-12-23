@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Draws the profile panels for github.com/ankit2003A in dark and light themes.
 
-banner      – name, title, location and key facts (static)
 experience  – work history timeline (static, from resume)
 project-*   – one card per featured project (static)
 skills      – grouped skill chips (static)
@@ -22,17 +21,11 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 
+from pixel import THEMES, frame, px, sprite
+
 USER = os.environ.get("GH_USER", "ankit2003A")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 
-THEMES = {  # same palette as the dark.svg / light.svg hero
-    "dark": {"bg": "#0B1220", "panel": "#0F172A", "line": "#2A3750", "text": "#F8FAFC",
-             "muted": "#94A3B8", "accent": "#22D3EE", "accent2": "#A78BFA", "chip": "#1E293B",
-             "chiptext": "#A5F3FC", "heat": ["#1A2436", "#0E4A5C", "#0E7490", "#06B6D4", "#67E8F9"]},
-    "light": {"bg": "#FFFFFF", "panel": "#F8FAFC", "line": "#CBD5E1", "text": "#0F172A",
-              "muted": "#475569", "accent": "#0E7490", "accent2": "#7C3AED", "chip": "#EFF6FF",
-              "chiptext": "#1D4ED8", "heat": ["#E8EEF5", "#A5F3FC", "#22D3EE", "#0891B2", "#155E75"]},
-}
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 
 PROJECTS = [
@@ -120,14 +113,8 @@ def svg(w, h, body, defs=""):
             f'role="img"><defs>{defs}</defs>{body}</svg>\n')
 
 
-def card(w, h, t, rx=12):
-    return (f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="{rx}" fill="{t["bg"]}" '
-            f'stroke="{t["line"]}"/>')
-
-
-def topbar(w):
-    return (f'<clipPath id="tb"><rect x="0.5" y="0.5" width="{w-1}" height="40" rx="12"/></clipPath>'
-            f'<rect x="0" y="0" width="{w}" height="4" fill="url(#grad)" clip-path="url(#tb)"/>')
+def card(w, h, t):
+    return frame(1.5, 1.5, w - 3, h - 3, t)
 
 
 def grad(t):
@@ -147,7 +134,7 @@ def chips(x, y, items, t, max_x, size=12, gap=8, h=24):
         w = len(it) * size * 0.6 + 22
         if cx + w > max_x:
             cx, cy = x, cy + h + gap
-        out.append(f'<rect x="{cx:.1f}" y="{cy}" width="{w:.1f}" height="{h}" rx="{h/2}" fill="{t["chip"]}"/>'
+        out.append(f'<rect x="{cx:.1f}" y="{cy}" width="{w:.1f}" height="{h}" rx="3" fill="{t["chip"]}" stroke="{t["line"]}"/>'
                    f'<text x="{cx + w/2:.1f}" y="{cy + h/2 + size*0.36:.1f}" font-family="{SANS}" '
                    f'font-size="{size}" font-weight="500" fill="{t["chiptext"]}" text-anchor="middle">'
                    f'{escape(it)}</text>')
@@ -182,33 +169,11 @@ def write(name, content):
 
 
 # ---------------------------------------------------------------- panels
-def banner(t):
-    W, H = 1000, 240
-    b = [card(W, H, t), topbar(W)]
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="1.2" fill="{t["line"]}"/>'
-                   for x in range(640, 980, 18) for y in range(24, 230, 18))
-    b.append(f'<g opacity=".7">{dots}</g>')
-    b += [fade(text(48, 96, "Ankit Verma", t, 46, 700), 0.1),
-          fade(text(50, 132, "AI Application Developer", t, 21, 500, t["accent"]), 0.3),
-          fade(text(50, 162, "Generative AI  ·  Python Backend  ·  FastAPI", t, 16, 400), 0.45),
-          fade(text(50, 200, "Gurugram, India  ·  Remote / open to relocate", t, 14, 400, t["muted"]), 0.6)]
-    facts = [("1.5+ yrs", "industry &amp; freelance experience"), ("30+", "banking APIs integrated"),
-             ("2025", "B.Tech CSE (AI &amp; ML), GLA University")]
-    y = 72
-    for i, (big, small) in enumerate(facts):
-        g = (f'<rect x="640" y="{y-34}" width="330" height="52" rx="10" fill="{t["panel"]}" '
-             f'stroke="{t["line"]}"/>' + text(660, y - 2, big, t, 20, 700, t["accent"]) +
-             text(660 + len(big) * 12 + 12, y - 3, small, t, 13, 400, t["muted"]))
-        b.append(fade(g, 0.5 + i * 0.18))
-        y += 62
-    return svg(W, H, "".join(b), grad(t))
-
-
 def experience(t):
     W = 1000
     row = 92
     H = 56 + row * len(EXPERIENCE)
-    b = [card(W, H, t), text(30, 36, "Experience", t, 16, 600)]
+    b = [card(W, H, t), px(30, 24, "CAMPAIGN LOG", 14, t["accent2"])]
     x_line = 210
     b.append(f'<line x1="{x_line}" y1="62" x2="{x_line}" y2="{H-30}" stroke="{t["line"]}" stroke-width="2"/>')
     y = 78
@@ -218,11 +183,13 @@ def experience(t):
             b.append(f'<circle cx="{x_line}" cy="{y}" r="7" fill="none" stroke="{t["accent"]}" stroke-width="2">'
                      f'<animate attributeName="r" values="7;15" dur="2s" repeatCount="indefinite"/>'
                      f'<animate attributeName="opacity" values=".7;0" dur="2s" repeatCount="indefinite"/></circle>')
-        g = (text(30, y + 4, period, t, 13, 500, t["muted"]) +
+        g = (px(30, y - 14, f"MISSION {len(EXPERIENCE)-i}", 10, t["good"] if i == 0 else t["muted"]) +
+             text(30, y + 16, period, t, 13, 500, t["muted"]) +
              f'<circle cx="{x_line}" cy="{y}" r="7" fill="{t["bg"]}" stroke="{col}" stroke-width="2.5"/>' +
              (f'<circle cx="{x_line}" cy="{y}" r="3" fill="{t["accent"]}"/>' if i == 0 else "") +
              text(236, y + 5, escape(role), t, 16, 600) +
              text(236, y + 27, escape(org), t, 13, 400, t["accent"]) +
+             px(970, y - 6, "ACTIVE" if i == 0 else "CLEARED", 10, t["good"] if i == 0 else t["gold"], "end") +
              text(236, y + 48, escape(desc), t, 13, 400, t["muted"]))
         b.append(fade(g, 0.15 + i * 0.25))
         y += row
@@ -248,7 +215,8 @@ def project(p, t):
          f'<animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>',
          text(fx + 94, fy + 19, url, t, 11, 400, t["muted"])]
     ty = fy + ih + 30 + 34
-    body = [text(24, ty, name, t, 19, 700), text(24, ty + 22, kind, t, 13, 500, t["accent"])]
+    q = [k[0] for k in PROJECTS].index(key) + 1
+    body = [px(W - 26, ty - 13, f"QUEST {q}", 11, t["gold"], "end"), text(24, ty, name, t, 19, 700), text(24, ty + 22, kind, t, 13, 500, t["accent"])]
     for i, ln in enumerate(lines):
         body.append(text(24, ty + 50 + i * 20, escape(ln), t, 13.5, 400, t["muted"]))
     chip_svg, _ = chips(24, ty + 108, stack, t, W - 24, 11.5, 6, 22)
@@ -259,7 +227,7 @@ def project(p, t):
 
 def skills(t):
     W = 1000
-    body = [text(30, 36, "Technical skills", t, 16, 600)]
+    body = [px(30, 24, "SKILL TREE", 14, t["accent2"])]
     y = 62
     for i, (label, items) in enumerate(SKILLS):
         chip_svg, bottom = chips(190, y, items, t, W - 30, 12.5, 8, 26)
@@ -273,7 +241,7 @@ def pipeline(t):
     W, H = 1000, 190
     steps = [("Document", "uploaded PDF"), ("Parsing", "text + chunking"), ("Embedding", "vectorise"),
              ("Retrieval", "ChromaDB"), ("Generation", "LLM via Groq"), ("Answer", "with page citation")]
-    b = [card(W, H, t), text(30, 38, "Ask &amp; Ace · retrieval-augmented generation pipeline", t, 15, 600)]
+    b = [card(W, H, t), px(30, 24, "COMBO MOVE", 14, t["accent2"]), text(196, 36, "how Ask &amp; Ace answers a question (RAG pipeline)", t, 14, 500, t["muted"])]
     bw, bh, y = 136, 62, 62
     gap = (W - 60 - bw * len(steps)) / (len(steps) - 1)
     for i, (name, sub) in enumerate(steps):
@@ -299,14 +267,73 @@ def pipeline(t):
     return svg(W, H, "".join(b))
 
 
+def shooter(weeks, hx, hy, cell, gap, W, t):
+    """A ship sweeps under the grid and blasts every active day; the days respawn right after."""
+    LAP, pitch = 18, cell + gap
+    left, right = hx + cell / 2, hx + (len(weeks) - 1) * pitch + cell / 2
+    base = hy + 7 * pitch + 14
+    at = lambda x: .05 + .85 * (x - left) / (right - left)          # share of the lap when the ship is under x
+    hits = [(c["contributionCount"], wi, di) for wi, w in enumerate(weeks)
+            for di, c in enumerate(w["contributionDays"]) if c["contributionCount"]]
+    hits = sorted(sorted(hits, reverse=True)[:80], key=lambda h: (h[1], -h[2]))
+    out, column = [], Counter()
+    for n, wi, di in hits:
+        x, y = hx + wi * pitch, hy + di * pitch
+        k = at(x + cell / 2) + column[wi] * .008
+        column[wi] += 1
+        key = lambda *v: ";".join(f"{q:.4f}" for q in v)
+        loop = f'dur="{LAP}s" repeatCount="indefinite"'
+        out.append(f'<rect x="{x+cell/2-1.5:.1f}" y="{y+cell:.1f}" width="3" height="{base-y-cell:.1f}" fill="{t["good"]}" '
+                   f'opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" '
+                   f'keyTimes="{key(0, k-.004, k, k+.008, 1)}" {loop}/></rect>'
+                   f'<rect x="{x-.5:.1f}" y="{y-.5:.1f}" width="{cell+1}" height="{cell+1}" fill="{t["bg"]}" opacity="0"><animate '
+                   f'attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="{key(0, k+.004, k+.05)}" {loop}/></rect>'
+                   f'<g opacity="0">' + sprite("star", x - 2, y - 1, 2, t["gold"]) + f'<animate attributeName="opacity" '
+                   f'values="0;0;1;0;0" keyTimes="{key(0, k, k+.004, k+.022, 1)}" {loop}/></g>')
+    ship = sprite("ship", -13.5, 0, 3, t["accent"]) + (
+        f'<path d="M-3 24h6l-3 10z" fill="{t["gold"]}"><animate attributeName="opacity" values="1;.3;1" dur=".3s" '
+        f'repeatCount="indefinite"/></path>')
+    out.append(f'<g transform="translate({W/2} {base:.1f})">{ship}<animateTransform attributeName="transform" type="translate" '
+               f'values="{left:.1f} {base:.1f};{left:.1f} {base:.1f};{right:.1f} {base:.1f};{left:.1f} {base:.1f}" '
+               f'keyTimes="0;.05;.9;1" dur="{LAP}s" repeatCount="indefinite"/></g>')
+    return "".join(out)
+
+
+ACHIEVEMENTS = [
+    ("trophy", "Innovative Bharat 2.0", "Winner, national innovation competition, 2024"),
+    ("star", "Smart India Hackathon", "Lead coordinator for 30+ participants, 2024"),
+    ("cap", "B.Tech CSE (AI & ML)", "GLA University, Mathura, 2021 to 2025"),
+    ("scroll", "Google Data Analytics", "Professional Certificate, Coursera"),
+    ("crown", "Club Literario", "President, 20+ events, membership grew 3x"),
+    ("plug", "Integration master", "30+ bank and money-exchange APIs"),
+]
+
+
+def achievements(t):
+    W, H = 1000, 330
+    b = [card(W, H, t), px(30, 24, "ACHIEVEMENTS UNLOCKED", 14, t["accent2"]),
+         px(970, 24, f"{len(ACHIEVEMENTS)}/{len(ACHIEVEMENTS)}", 14, t["gold"], "end")]
+    for i, (icon, name, desc) in enumerate(ACHIEVEMENTS):
+        x, y = 30 + (i % 2) * 478, 60 + (i // 2) * 84
+        k = i / len(ACHIEVEMENTS)
+        g = (f'<rect x="{x}" y="{y}" width="462" height="72" fill="{t["panel"]}" stroke="{t["line"]}"/>'
+             f'<rect x="{x}" y="{y}" width="462" height="72" fill="none" stroke="{t["gold"]}" stroke-width="2" opacity="0">'
+             f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;{k:.3f};{k+.05:.3f};{k+.16:.3f};1" dur="9s" '
+             f'repeatCount="indefinite"/></rect><rect x="{x+12}" y="{y+12}" width="48" height="48" fill="{t["chip"]}"/>'
+             + sprite(icon, x + 18, y + 20, 4, t["gold"]) + text(x + 76, y + 32, escape(name), t, 16, 700)
+             + text(x + 76, y + 53, desc, t, 13, 400, t["muted"]))
+        b.append(fade(g, .1 + i * .12))
+    return svg(W, H, "".join(b))
+
+
 def stats(user, t):
-    W, H = 1000, 300
+    W, H = 1000, 350
     cal = user["contributionsCollection"]["contributionCalendar"]
     weeks = cal["weeks"][-53:]
     days = [d["contributionCount"] for w in weeks for d in w["contributionDays"]]
     active = sum(1 for c in days if c)
     peak = max(days + [1])
-    b = [card(W, H, t), text(30, 36, "Public activity", t, 16, 600),
+    b = [card(W, H, t), px(30, 24, "CONTRIBUTION INVADERS", 14, t["accent2"]),
          text(W - 30, 36, f"Updated {datetime.now(timezone.utc).strftime('%d %b %Y')}", t, 12, 400,
               t["muted"], "end")]
     metrics = [(cal["totalContributions"], "contributions, last 12 months"), (active, "active days"),
@@ -329,13 +356,8 @@ def stats(user, t):
             col.append(f'<rect x="{hx + wi*(cell+gap):.1f}" y="{hy + di*(cell+gap):.1f}" width="{cell}" '
                        f'height="{cell}" rx="3" fill="{t["heat"][lvl]}"/>')
         b.append(fade("".join(col), 0.4 + wi * 0.025, 0.4, 0))
-    b.append(f'<linearGradient id="sw"><stop offset="0" stop-color="{t["accent"]}" stop-opacity="0"/>'
-             f'<stop offset="1" stop-color="{t["accent"]}" stop-opacity=".35"/></linearGradient>'
-             f'<rect x="{hx:.1f}" y="{hy-3}" width="70" height="{7*(cell+gap)+3:.1f}" fill="url(#sw)" opacity="0">'
-             f'<animate attributeName="x" values="{hx:.1f};{W-hx-70:.1f}" dur="6s" repeatCount="indefinite"/>'
-             f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="6s" '
-             f'repeatCount="indefinite"/></rect>')
-    ly = hy + 7 * (cell + gap) + 18
+    b.append(shooter(weeks, hx, hy, cell, gap, W, t))
+    ly = hy + 7 * (cell + gap) + 66
     b.append(text(f"{hx:.1f}", ly, "Contributions, last 12 months", t, 11.5, 400, t["muted"]))
     right = hx + n * (cell + gap) - gap
     lx = right - 30 - 5 * (cell + 3)
@@ -375,13 +397,13 @@ def social(item, t, i):
     ink = f'<path d="{GLOBE}" fill="none" stroke="#fff" stroke-width="1.6"/>' if icon is None else \
           f'<path d="{icons()[icon]}" fill="#fff"/>'
     defs = (f'<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="0" spreadMethod="repeat">'
-            f'<stop offset="0" stop-color="#7C3AED"/><stop offset=".33" stop-color="#0891B2"/><stop offset=".66" '
-            f'stop-color="#059669"/><stop offset="1" stop-color="#7C3AED"/><animateTransform '
+            f'<stop offset="0" stop-color="#A21CAF"/><stop offset=".33" stop-color="#0E7490"/><stop offset=".66" '
+            f'stop-color="#6D28D9"/><stop offset="1" stop-color="#A21CAF"/><animateTransform '
             f'attributeName="gradientTransform" type="translate" values="0 0;{W} 0" dur="6s" repeatCount="indefinite"/>'
             f'</linearGradient><linearGradient id="s"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" '
             f'stop-color="{t["accent"]}" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>'
-            f'</linearGradient><clipPath id="c"><rect x="2" y="2" width="{W-4}" height="{H-4}" rx="16"/></clipPath>')
-    b = (f'<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="16" fill="{t["panel"]}" stroke="url(#g)" stroke-width="2"/>'
+            f'</linearGradient><clipPath id="c"><rect x="2" y="2" width="{W-4}" height="{H-4}" rx="4"/></clipPath>')
+    b = (f'<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="4" fill="{t["panel"]}" stroke="url(#g)" stroke-width="2"/>'
          f'<g clip-path="url(#c)"><rect x="-90" width="80" height="{H}" fill="url(#s)"><animate attributeName="x" '
          f'values="-90;{W+10};{W+10}" keyTimes="0;.35;1" begin="{i*.4}s" dur="5s" repeatCount="indefinite"/></rect></g>'
          f'<circle cx="34" cy="32" r="19" fill="none" stroke="url(#g)" stroke-width="2"><animate attributeName="r" '
@@ -415,7 +437,7 @@ def orbit(t):
     b.append(f'<circle cx="{cx}" cy="{cy}" r="36" fill="none" stroke="{t["accent"]}"><animate attributeName="r" '
              f'values="36;58" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3s" '
              f'repeatCount="indefinite"/></circle><circle cx="{cx}" cy="{cy}" r="36" fill="{t["panel"]}" '
-             f'stroke="url(#grad)" stroke-width="3"/>' + text(cx, cy + 8, "AV", t, 23, 700, anchor="middle"))
+             f'stroke="url(#grad)" stroke-width="3"/>' + px(cx + 1, cy - 9, "AV", 22, t["accent"], "middle"))
     return svg(W, H, "".join(b), defs)
 
 
@@ -428,20 +450,20 @@ def graphs(user, t, mode):
     step = next(s for s in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000) if top / s <= 4)
     ymax = step * -(-top // step)
     x0, x1, y0, y1 = 58, 610, 288, 78
-    px = [x0 + (x1 - x0) * i / (len(vals) - 1) for i in range(len(vals))]
-    py = [y0 - (y0 - y1) * v / ymax for v in vals]
+    gx = [x0 + (x1 - x0) * i / (len(vals) - 1) for i in range(len(vals))]
+    gy = [y0 - (y0 - y1) * v / ymax for v in vals]
     # monotone curve: horizontal tangents, so it never dips below zero or overshoots a peak
-    line = f"M{px[0]:.1f},{py[0]:.1f}"
+    line = f"M{gx[0]:.1f},{gy[0]:.1f}"
     for i in range(1, len(vals)):
-        m = (px[i - 1] + px[i]) / 2
-        line += f" C{m:.1f},{py[i-1]:.1f} {m:.1f},{py[i]:.1f} {px[i]:.1f},{py[i]:.1f}"
-    b = [card(W, H, t), text(30, 36, "Contributions per week", t, 16, 600)]
+        m = (gx[i - 1] + gx[i]) / 2
+        line += f" C{m:.1f},{gy[i-1]:.1f} {m:.1f},{gy[i]:.1f} {gx[i]:.1f},{gy[i]:.1f}"
+    b = [card(W, H, t), px(30, 24, "XP PER WEEK", 14, t["accent2"]), text(208, 36, "1 contribution = 1 XP", t, 13, 400, t["muted"])]
     for v in range(0, ymax + 1, step):
         y = y0 - (y0 - y1) * v / ymax
         b.append(f'<line x1="{x0}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{t["line"]}" '
                  f'stroke-opacity="{1 if v == 0 else .5}"/>' + text(x0 - 10, f"{y+4:.1f}", v, t, 11.5, 400, t["muted"], "end"))
     seen, last_x = None, -99
-    for d, x in zip(first, px):
+    for d, x in zip(first, gx):
         if d.month != seen and d.day <= 7 and x - last_x > 60 and x < x1 - 10:
             b.append(text(f"{x:.1f}", y0 + 20, d.strftime("%b"), t, 11.5, 400, t["muted"], "middle"))
             last_x = x
@@ -454,9 +476,9 @@ def graphs(user, t, mode):
              f'keyPoints="0;1;1" keyTimes="0;.35;1" calcMode="linear" dur="12s" repeatCount="indefinite"/></circle>')
     pk = max(range(len(vals)), key=lambda i: vals[i])
     if vals[pk]:
-        anchor = "end" if px[pk] > x1 - 90 else "start" if px[pk] < x0 + 90 else "middle"
-        b.append(f'<circle cx="{px[pk]:.1f}" cy="{py[pk]:.1f}" r="4" fill="{t["accent2"]}" stroke="{t["bg"]}" stroke-width="2"/>'
-                 + text(f"{px[pk]:.1f}", f"{py[pk]-11:.1f}", f"Peak: {vals[pk]}, week of {first[pk].day} {first[pk]:%b}",
+        anchor = "end" if gx[pk] > x1 - 90 else "start" if gx[pk] < x0 + 90 else "middle"
+        b.append(f'<circle cx="{gx[pk]:.1f}" cy="{gy[pk]:.1f}" r="4" fill="{t["accent2"]}" stroke="{t["bg"]}" stroke-width="2"/>'
+                 + text(f"{gx[pk]:.1f}", f"{gy[pk]-11:.1f}", f"Peak: {vals[pk]}, week of {first[pk].day} {first[pk]:%b}",
                         t, 12, 600, anchor=anchor))
     # languages donut
     langs = Counter(r["primaryLanguage"]["name"] for r in user["repositories"]["nodes"] if r["primaryLanguage"])
@@ -465,8 +487,8 @@ def graphs(user, t, mode):
     rest = total - sum(c for _, c in main5)
     segs = [(n, c, LANG[mode][n]) for n, c in main5] + ([("Other", rest, t["muted"])] if rest > 0 else [])
     b.append(f'<line x1="640" x2="640" y1="24" y2="{H-24}" stroke="{t["line"]}"/>'
-             + text(664, 36, "Main language by repository", t, 16, 600))
-    cx, cy, r = 742, 186, 58
+             + px(664, 24, "WEAPON OF CHOICE", 14, t["accent2"]) + text(664, 60, "main language by repository", t, 13, 400, t["muted"]))
+    cx, cy, r = 742, 196, 58
     circ, pos = 2 * 3.14159265 * r, 0
     for i, (n, c, col) in enumerate(segs):
         ln = circ * c / total
@@ -492,13 +514,13 @@ def main():
     if user is None:
         user = sample()
     for name, t in THEMES.items():
-        write(f"banner-{name}.svg", banner(t))
         write(f"experience-{name}.svg", experience(t))
         write(f"skills-{name}.svg", skills(t))
         write(f"pipeline-{name}.svg", pipeline(t))
         write(f"stats-{name}.svg", stats(user, t))
         write(f"graphs-{name}.svg", graphs(user, t, name))
         write(f"orbit-{name}.svg", orbit(t))
+        write(f"achievements-{name}.svg", achievements(t))
         for i, item in enumerate(SOCIAL):
             write(f"social-{item[0]}-{name}.svg", social(item, t, i))
         for p in PROJECTS:

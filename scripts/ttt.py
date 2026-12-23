@@ -15,17 +15,14 @@ import sys
 from datetime import datetime, timezone
 from html import escape
 
+from pixel import THEMES as PALETTE, frame, px
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 STATE = os.path.join(ROOT, "data", "ttt.json")
 REPO = "ankit2003A/ankit2003A"
 LINES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-THEMES = {
-    "dark": {"bg": "#0B1220", "panel": "#0F172A", "line": "#2A3750", "text": "#F8FAFC",
-             "muted": "#94A3B8", "x": "#22D3EE", "o": "#A78BFA", "win": "#34D399"},
-    "light": {"bg": "#FFFFFF", "panel": "#F8FAFC", "line": "#CBD5E1", "text": "#0F172A",
-              "muted": "#475569", "x": "#0E7490", "o": "#7C3AED", "win": "#047857"},
-}
+THEMES = {m: {**c, "x": c["accent"], "o": c["accent2"], "win": c["good"]} for m, c in PALETTE.items()}
 
 
 # ------------------------------------------------------------------ game
@@ -145,13 +142,13 @@ def board_svg(st, t):
     W, H = 1000, 380
     b = list(st["board"])
     w, line = winner(b)
-    s = [f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{t["bg"]}" stroke="{t["line"]}"/>']
+    s = [frame(1.5, 1.5, W - 3, H - 3, t)]
     cell, gx, gy = 96, 40, 52
     for i in range(9):
         r, c = divmod(i, 3)
         x, y = gx + c * (cell + 8), gy + r * (cell + 8)
         hl = line and i in line
-        s.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="10" fill="{t["panel"]}" '
+        s.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{t["panel"]}" '
                  f'stroke="{t["win"] if hl else t["line"]}" stroke-width="{2 if hl else 1}"/>')
         cx, cy = x + cell / 2, y + cell / 2
         if b[i] == "X":
@@ -174,7 +171,7 @@ def board_svg(st, t):
     # right side: title, status, scoreboard
     rx = 400
     status = {"X": "You won 🏆", "O": "AI wins", "draw": "Draw"}.get(w, "Your move · you play X")
-    s += [text(rx, 70, "Can you beat my AI?", t, 26, 700),
+    s += [px(rx, 48, "BOSS FIGHT: BEAT MY AI", 22, t["o"]),
           text(rx, 98, "Tic-tac-toe against a minimax agent with alpha-beta pruning.", t, 14, 400, t["muted"]),
           text(rx, 140, escape(status), t, 18, 600, {"X": t["win"], "O": t["o"], "draw": t["x"]}.get(w, t["x"])),
           text(rx, 164, escape(st.get("last") or "No moves yet. Pick a square below."), t, 13, 400, t["muted"])]
@@ -183,7 +180,7 @@ def board_svg(st, t):
              ("draws", stt["draw"], t["x"]), ("AI wins", stt["ai"], t["o"])]
     for k, (label, val, col) in enumerate(boxes):
         x = rx + k * 142
-        s.append(f'<rect x="{x}" y="190" width="130" height="70" rx="10" fill="{t["panel"]}" stroke="{t["line"]}"/>')
+        s.append(f'<rect x="{x}" y="190" width="130" height="70" rx="3" fill="{t["panel"]}" stroke="{t["line"]}"/>')
         s.append(text(x + 16, 228, val, t, 26, 700, col))
         s.append(text(x + 16, 248, label, t, 12, 400, t["muted"]))
     s.append(text(rx, 292, "Recent games", t, 13, 600))

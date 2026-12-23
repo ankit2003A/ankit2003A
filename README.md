@@ -11,15 +11,15 @@
 <a href="https://ankit-portfolio-frontend.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-portfolio-dark.svg"><img src="assets/social-portfolio-light.svg" width="24%" alt="Portfolio website"></picture></a>
 </p>
 
-### About
+### 🎮 Player profile
 
-I build **Python/FastAPI backends and LLM applications**, including retrieval-augmented generation with source citations, prompt engineering and multi-agent workflows. I ship them with Docker and automated tests. My background includes integrating **30+ bank and money-exchange APIs** for a fintech platform.
+Gamer and developer. I build **Python/FastAPI backends and LLM applications**, including retrieval-augmented generation with source citations, prompt engineering and multi-agent workflows. I ship them with Docker and automated tests. My background includes integrating **30+ bank and money-exchange APIs** for a fintech platform.
 
-### Experience
+### 🗺️ Campaign: experience
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" width="100%" alt="Experience timeline"></picture>
 
-### Featured projects
+### ⚔️ Quests: featured projects
 
 <p align="center">
 <a href="https://ask-and-ace.onrender.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ask-dark.svg"><img src="assets/project-ask-light.svg" width="49%" alt="Ask & Ace"></picture></a>
@@ -32,17 +32,17 @@ I build **Python/FastAPI backends and LLM applications**, including retrieval-au
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg"><img src="assets/pipeline-light.svg" width="100%" alt="Ask & Ace RAG pipeline"></picture>
 
-### Engineering stack
+### 🧬 Skill tree: engineering stack
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/orbit-dark.svg"><img src="assets/orbit-light.svg" width="100%" alt="Tech stack: Python, FastAPI, OpenAI, Docker, React, PostgreSQL, TensorFlow, TypeScript, Flask, MongoDB, scikit-learn, Node.js, Firebase, GitHub"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" width="100%" alt="Technical skills"></picture>
 
-### GitHub activity
+### 👾 Arcade: GitHub activity
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/graphs-dark.svg"><img src="assets/graphs-light.svg" width="100%" alt="Weekly contributions line graph and main language by repository"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="Public GitHub activity"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="Public GitHub activity as an arcade shooter: a ship blasts each active day"></picture>
 
 <p align="center"><sub>Generated from the GitHub API by <a href="scripts/generate.py">scripts/generate.py</a> and refreshed daily by a GitHub Action. It counts public activity only.</sub></p>
 
@@ -66,9 +66,6 @@ I build **Python/FastAPI backends and LLM applications**, including retrieval-au
 </div>
 <!--TTT:END-->
 
-### Education & achievements
+### 🏆 Education and achievements
 
-- **B.Tech, Computer Science & Engineering (AI & ML)**, GLA University, Mathura, 2021–2025
-- Google Data Analytics Professional Certificate (Google / Coursera)
-- Winner, Innovative Bharat 2.0 National Innovation Competition (2024)
-- Lead Coordinator, Smart India Hackathon 2024
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/achievements-dark.svg"><img src="assets/achievements-light.svg" width="100%" alt="Winner, Innovative Bharat 2.0 National Innovation Competition 2024. Lead Coordinator, Smart India Hackathon 2024. B.Tech CSE (AI and ML), GLA University, 2021 to 2025. Google Data Analytics Professional Certificate. President, Club Literario. 30+ bank and money-exchange APIs integrated."></picture>
